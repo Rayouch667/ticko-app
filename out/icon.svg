@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#1CB0F6"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="#1CB0F6" stroke="#1E293B" stroke-width="20"/>
+  <circle cx="256" cy="276" r="150" fill="#2B3A4A" stroke="#1E293B" stroke-width="18"/>
+  <ellipse cx="256" cy="306" rx="102" ry="96" fill="#FFFFFF" stroke="#1E293B" stroke-width="14"/>
+  <!-- Eyes -->
+  <circle cx="212" cy="248" r="22" fill="#1E293B"/>
+  <circle cx="205" cy="240" r="7" fill="#FFFFFF"/>
+  <circle cx="300" cy="248" r="22" fill="#1E293B"/>
+  <circle cx="293" cy="240" r="7" fill="#FFFFFF"/>
+  <!-- Beak -->
+  <path d="M230 276 C230 264 282 264 282 276 C282 296 268 310 256 310 C244 310 230 296 230 276 Z" fill="#FFC800" stroke="#1E293B" stroke-width="12" stroke-linejoin="round"/>
+  <!-- Bow tie -->
+  <polygon points="256,336 220,318 220,354" fill="#FF4B4B" stroke="#1E293B" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="256,336 292,318 292,354" fill="#FF4B4B" stroke="#1E293B" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="244" y="324" width="24" height="24" rx="6" fill="#D93636" stroke="#1E293B" stroke-width="8"/>
+</svg>

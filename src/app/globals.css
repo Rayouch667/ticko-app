@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap');
+
+:root {
+  --bg-page: #EAEAE6;
+  --bg-app: #F7F7F5;
+  --surface: #FFFFFF;
+  --border-main: #1E293B;
+  --border-shadow: #1E293B;
+
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --text-soft: #94A3B8;
+
+  --mint: #58CC02;
+  --mint-dark: #46A302;
+  --sky: #1CB0F6;
+  --sky-dark: #1899D6;
+  --gold: #FFC800;
+  --gold-dark: #E5A400;
+  --coral: #FF4B4B;
+  --coral-dark: #D93636;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 520px) {
+  body {
+    padding: 24px 16px;
+    background-image: radial-gradient(#CBD5E1 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Micro-animations douces pour Pip */
+@keyframes pipBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes coinFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(6deg);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Défilement fluide Ticker Tape */
+@keyframes tickerTape {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: tickerTape 28s linear infinite;
+}
+
+.animate-ticker:hover,
+.animate-ticker:active {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar tactile */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+  border: 1px solid #1E293B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}

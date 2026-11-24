@@ -1,0 +1,18 @@
+{
+  "name": "Ticko — Explorer la bourse sans jargon",
+  "short_name": "Ticko",
+  "description": "Web-app ludique d'éducation financière et de simulation boursière avec Pip le Pingouin Trader.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F7F5",
+  "theme_color": "#1CB0F6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

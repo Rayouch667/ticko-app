@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kubo — Explorer la bourse sans jargon (Démo V1)</title>
+  <!-- Google Fonts: Nunito (600, 700, 800, 900) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — SOFT NEO-BRUTALISM / TACTILE 3D FLAT (DUOLINGO VIBE)
+       ========================================================================== */
+    :root {
+      --bg-page: #E9ECEF;
+      --bg-app: #F4F5F7;
+      --surface: #FFFFFF;
+      --border-light: #E2E6EC;
+      --border-shadow: #D1D7E0;
+
+      --text-main: #2B3445;
+      --text-muted: #6C788E;
+      --text-soft: #94A0B5;
+
+      /* Palette sémantique vibrante */
+      --green: #58CC02;
+      --green-dark: #46A302;
+      --green-soft: #E9FAD9;
+
+      --blue: #1CB0F6;
+      --blue-dark: #1899D6;
+      --blue-soft: #DFF4FF;
+
+      --yellow: #FFC800;
+      --yellow-dark: #E5A400;
+      --yellow-soft: #FFF6D6;
+
+      --coral: #FF4B4B;
+      --coral-dark: #EA2B2B;
+      --coral-soft: #FFE4E4;
+
+      --purple: #CE82FF;
+      --purple-dark: #A568CC;
+      --purple-soft: #F6E9FF;
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       MOBILE-FIRST APP SHELL (CENTRÉ SUR DESKTOP, PLEIN ÉCRAN SUR MOBILE)
+       ========================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 40px;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 20px 12px;
+        background-image: radial-gradient(#D5DCE4 1.25px, transparent 1.25px);
+        background-size: 20px 20px;
+      }
+      .app-shell {
+        min-height: calc(100vh - 40px);
+        border-radius: 32px;
+        border: 3px solid #D8DFE8;
+        box-shadow: 0 22px 50px rgba(34, 48, 74, 0.12);
+        overflow: hidden;
+      }
+    }
+
+    /* ==========================================================================
+       TOP BAR & ASSET SWITCHER
+       ========================================================================== */
+    .top-header {
+      background: var(--surface);
+      padding: 16px 18px 14px;
+      border-bottom: 3px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .demo-pill {
+      background: var(--yellow-soft);
+      color: #A87600;
+      border: 2px solid var(--yellow);
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Switcher Action vs ETF */
+    .asset-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-3d {
+      font-family: inherit;
+      cursor: pointer;
+      user-select: none;
+      border: 2px solid var(--border-light);
+      background: var(--surface);
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 0 var(--border-shadow);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border-shadow);
+    }
+
+    .switcher-btn {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .switcher-btn .asset-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .switcher-btn .asset-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .switcher-tag {
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-app);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    .switcher-btn.active-blue {
+      background: var(--blue);
+      border-color: var(--blue-dark);
+      box-shadow: 0 4px 0 var(--blue-dark);
+      color: #FFFFFF;
+    }
+    .switcher-btn.active-blue:active {
+      box-shadow: 0 1px 0 var(--blue-dark);
+    }
+    .switcher-btn.active-blue .asset-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .switcher-btn.active-blue .switcher-tag {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+    }
+
+    .switcher-btn.active-green {
+      background: var(--green);
+      border-color: var(--green-dark);
+      box-shadow: 0 4px 0 var(--green-dark);
+      color: #FFFFFF;
+    }
+    .switcher-btn.active-green:active {
+      box-shadow: 0 1px 0 var(--green-dark);
+    }
+    .switcher-btn.active-green .asset-sub {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .switcher-btn.active-green .switcher-tag {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT CONTAINER & STANDARD TACTILE CARD
+       ========================================================================== */
+    .main-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border-light);
+      border-bottom: 4px solid var(--border-shadow);
+      padding: 18px;
+    }
+
+    /* ==========================================================================
+       HERO PRICE & INTERACTIVE CHART CARD
+       ========================================================================== */
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .hero-ticker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .hero-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .hero-name {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .hero-ticker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .hero-price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .hero-price {
+      font-size: 2.15rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-badge.up {
+      background: var(--green-soft);
+      color: #347A00;
+      border-color: #B4EA88;
+    }
+
+    .delta-badge.down {
+      background: var(--coral-soft);
+      color: #C41E1E;
+      border-color: #FFB2B2;
+    }
+
+    .scrub-date-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 4px;
+      min-height: 18px;
+    }
+
+    /* Interactive Chart Area */
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      margin: 10px 0 14px;
+      touch-action: none; /* Permet le scrub tactile fluide sans scroller */
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .chart-hint {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-soft);
+      background: rgba(244, 245, 247, 0.9);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Timeframe Pills */
+    .timeframe-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .tf-btn {
+      padding: 8px 0;
+      font-size: 0.86rem;
+      font-weight: 900;
+      text-align: center;
+      border-radius: var(--radius-sm);
+    }
+
+    .tf-btn.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: #161B24;
+      box-shadow: 0 4px 0 #161B24;
+    }
+    .tf-btn.active:active {
+      box-shadow: 0 1px 0 #161B24;
+    }
+
+    /* ==========================================================================
+       PIP LE PINGOUIN — WIDGET MASCOTTE RÉACTIF
+       ========================================================================== */
+    .pip-widget {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border-light);
+      border-bottom: 4px solid var(--border-shadow);
+      padding: 12px 14px;
+    }
+
+    .pip-avatar-box {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue-soft);
+      border: 2px solid #B6E4FC;
+      border-radius: 18px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pip-avatar-box.mood-curious {
+      background: var(--purple-soft);
+      border-color: #DFBCFF;
+    }
+
+    .pip-avatar-box.mood-alert {
+      background: var(--yellow-soft);
+      border-color: #FFE07D;
+    }
+
+    .pip-svg {
+      width: 54px;
+      height: 54px;
+      animation: pipFloat 3.2s ease-in-out infinite;
+    }
+
+    .pip-svg.pop {
+      animation: pipPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes pipFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @keyframes pipPop {
+      0% { transform: scale(0.85) rotate(-5deg); }
+      50% { transform: scale(1.12) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .pip-speech {
+      flex: 1;
+      position: relative;
+    }
+
+    .pip-name-tag {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue-dark);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pip-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       3 TACTILE NAVIGATION TABS
+       ========================================================================== */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 11px 6px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      text-align: center;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tab-btn .tab-emoji {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .tab-btn.active {
+      background: var(--yellow);
+      border-color: var(--yellow-dark);
+      box-shadow: 0 4px 0 var(--yellow-dark);
+      color: #3D2B00;
+    }
+    .tab-btn.active:active {
+      box-shadow: 0 1px 0 var(--yellow-dark);
+    }
+
+    /* ==========================================================================
+       TAB CONTENT AREA & ANIMATION
+       ========================================================================== */
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlideUp 0.24s ease-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plain-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #445066;
+    }
+
+    .highlight-chip {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      padding: 1px 7px;
+      border-radius: 8px;
+      font-weight: 900;
+    }
+
+    /* ==========================================================================
+       PROGRESS BARS (REVENUE SOURCES / GEOGRAPHIC BREAKDOWN)
+       ========================================================================== */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .bar-pct {
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: #EDF0F5;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 2px solid #E2E6EC;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    /* Reflet brillant style Duolingo sur les barres */
+    .bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      right: 6px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       CHIFFRES CLÉS — 2x2 TACTILE STAT TILES + 3-TIER EXPLAINER
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-tile {
+      padding: 14px;
+      text-align: left;
+      border-radius: var(--radius-md);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-tile-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      opacity: 0.88;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-tile-value {
+      font-size: 1.42rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stat-tile-tap {
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+
+    /* Variantes de couleurs pour les tuiles */
+    .tile-blue {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      box-shadow: 0 4px 0 var(--blue-dark);
+      color: #0D5C82;
+    }
+    .tile-blue:active { box-shadow: 0 1px 0 var(--blue-dark); }
+    .tile-blue.selected {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue-dark);
+    }
+
+    .tile-green {
+      background: var(--green-soft);
+      border-color: var(--green);
+      box-shadow: 0 4px 0 var(--green-dark);
+      color: #275E00;
+    }
+    .tile-green:active { box-shadow: 0 1px 0 var(--green-dark); }
+    .tile-green.selected {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+
+    .tile-purple {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      box-shadow: 0 4px 0 var(--purple-dark);
+      color: #5E2685;
+    }
+    .tile-purple:active { box-shadow: 0 1px 0 var(--purple-dark); }
+    .tile-purple.selected {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: var(--purple-dark);
+    }
+
+    .tile-yellow {
+      background: var(--yellow-soft);
+      border-color: var(--yellow);
+      box-shadow: 0 4px 0 var(--yellow-dark);
+      color: #6B4D00;
+    }
+    .tile-yellow:active { box-shadow: 0 1px 0 var(--yellow-dark); }
+    .tile-yellow.selected {
+      background: var(--yellow);
+      color: #3D2B00;
+      border-color: var(--yellow-dark);
+    }
+
+    .tile-coral {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      box-shadow: 0 4px 0 var(--coral-dark);
+      color: #8F1515;
+    }
+    .tile-coral:active { box-shadow: 0 1px 0 var(--coral-dark); }
+    .tile-coral.selected {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: var(--coral-dark);
+    }
+
+    /* 3-Tier Explainer Card */
+    .explainer-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 2.5px solid var(--blue);
+      border-bottom: 5px solid var(--blue-dark);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlideUp 0.22s ease-out;
+    }
+
+    .explainer-card.accent-green { border-color: var(--green); border-bottom-color: var(--green-dark); }
+    .explainer-card.accent-purple { border-color: var(--purple); border-bottom-color: var(--purple-dark); }
+    .explainer-card.accent-yellow { border-color: var(--yellow); border-bottom-color: var(--yellow-dark); }
+    .explainer-card.accent-coral { border-color: var(--coral); border-bottom-color: var(--coral-dark); }
+
+    .explainer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed var(--border-light);
+      padding-bottom: 10px;
+    }
+
+    .explainer-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+    }
+
+    .explainer-badge {
+      font-size: 0.92rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-app);
+      border: 2px solid var(--border-light);
+    }
+
+    .tier-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tier-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tier-body {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    /* Barre de comparaison dans "Le contexte" */
+    .compare-box {
+      background: var(--bg-app);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      border: 2px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 105px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .compare-track {
+      height: 11px;
+      background: #E2E6EC;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .compare-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.4s ease;
+    }
+
+    .nuance-box {
+      background: var(--yellow-soft);
+      border: 2px solid #F7D154;
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      color: #5C4200;
+    }
+
+    /* ==========================================================================
+       EARNINGS GROUPED BAR CHART & MINI-SCÉNARIO QUIZ
+       ========================================================================== */
+    .earnings-legend {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .quarters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 160px;
+      padding-top: 24px;
+    }
+
+    .quarter-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .beat-pill {
+      font-size: 0.65rem;
+      font-weight: 900;
+      background: var(--green-soft);
+      color: #2E6E00;
+      border: 1.5px solid #A8E674;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .bars-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 92px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .e-bar {
+      width: 18px;
+      border-radius: 7px 7px 4px 4px;
+      transition: height 0.5s ease;
+      position: relative;
+    }
+
+    .e-bar.expected {
+      background: #CBD3DF;
+      border: 2px solid #B2BDCE;
+    }
+
+    .e-bar.actual {
+      background: var(--green);
+      border: 2px solid var(--green-dark);
+    }
+
+    .quarter-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    /* Mini-Scénario de Pip */
+    .quiz-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%);
+      border: 2.5px solid var(--purple);
+      border-bottom: 5px solid var(--purple-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .quiz-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--purple-soft);
+      color: #6B2699;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .quiz-question {
+      font-size: 0.98rem;
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt-btn {
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-app);
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--green);
+      border-color: var(--green-dark);
+      box-shadow: 0 4px 0 var(--green-dark);
+      color: #FFFFFF;
+    }
+    .quiz-opt-btn.correct .quiz-letter {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.5);
+      color: #FFFFFF;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      box-shadow: 0 4px 0 var(--coral-dark);
+      color: #FFFFFF;
+    }
+    .quiz-opt-btn.wrong .quiz-letter {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.5);
+      color: #FFFFFF;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.42;
+      animation: fadeSlideUp 0.2s ease-out;
+    }
+
+    .quiz-feedback.good {
+      background: var(--green-soft);
+      border: 2px solid var(--green);
+      color: #245700;
+    }
+
+    .quiz-feedback.bad {
+      background: var(--coral-soft);
+      border: 2px solid var(--coral);
+      color: #8A1414;
+    }
+
+    .retry-btn {
+      margin-top: 10px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       TOP 5 HOLDINGS LIST (XEQT)
+       ========================================================================== */
+    .holdings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .holding-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg-app);
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-light);
+    }
+
+    .holding-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .holding-rank {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .holding-name {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .holding-country {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .holding-weight {
+      font-size: 0.86rem;
+      font-weight: 900;
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-light);
+      color: var(--blue-dark);
+    }
+
+    .mini-footer {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      padding: 8px 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP BAR & ASSET SWITCHER ==================== -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <!-- Icône 3D ludique Kubo -->
+          <svg class="brand-logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="36" height="34" rx="11" fill="#46A302"/>
+            <rect x="2" y="2" width="36" height="32" rx="11" fill="#58CC02"/>
+            <path d="M12 24L18 17L23 21L29 12" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="29" cy="12" r="3" fill="#FFC800"/>
+          </svg>
+          <span class="brand-name">Kubo</span>
+        </div>
+        <span class="demo-pill">Démo V1</span>
+      </div>
+
+      <!-- Sélecteur Action vs ETF -->
+      <div class="asset-switcher" role="tablist" aria-label="Choisir un actif">
+        <button id="switch-googl" class="btn-3d switcher-btn active-blue" onclick="selectAsset('GOOGL')">
+          <div>
+            <span class="asset-title">Alphabet</span>
+            <span class="asset-sub">GOOGL</span>
+          </div>
+          <span class="switcher-tag">Action</span>
+        </button>
+
+        <button id="switch-xeqt" class="btn-3d switcher-btn" onclick="selectAsset('XEQT')">
+          <div>
+            <span class="asset-title">XEQT</span>
+            <span class="asset-sub">iShares</span>
+          </div>
+          <span class="switcher-tag">ETF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+      <!-- 1. HERO PRICE & INTERACTIVE CHART CARD -->
+      <section class="card" aria-label="Prix et graphique interactif">
+        <div class="hero-top">
+          <div>
+            <div class="hero-ticker-row">
+              <div id="hero-avatar" class="hero-avatar" style="background: #1CB0F6;">G</div>
+              <div>
+                <div id="hero-name" class="hero-name">Alphabet Inc.</div>
+                <div id="hero-ticker" class="hero-ticker">NASDAQ : GOOGL • Données fictives</div>
+              </div>
+            </div>
+            <div class="hero-price-row">
+              <div id="hero-price" class="hero-price">182,40 $ US</div>
+              <div id="hero-delta" class="delta-badge up">▲ +18,4 %</div>
+            </div>
+            <div id="scrub-date" class="scrub-date-label">Aujourd'hui • Clôture simulée</div>
+          </div>
+        </div>
+
+        <!-- Graphique SVG interactif (souris + tactile) -->
+        <div id="chart-container" class="chart-wrapper">
+          <div id="chart-hint" class="chart-hint">👆 Glisse sur la courbe</div>
+          <svg id="price-chart" class="chart-svg" viewBox="0 0 360 150" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="chart-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="grad-stop-1" offset="0%" stop-color="#58CC02" stop-opacity="0.32" />
+                <stop id="grad-stop-2" offset="100%" stop-color="#58CC02" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <!-- Aire dégradée -->
+            <path id="chart-area" d="" fill="url(#chart-grad)" />
+            <!-- Courbe principale épaisse -->
+            <path id="chart-line" d="" fill="none" stroke="#58CC02" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Ligne guide verticale lors du scrub -->
+            <line id="scrub-line" x1="0" y1="6" x2="0" y2="144" stroke="#B6C0D0" stroke-width="2" stroke-dasharray="5 5" visibility="hidden" />
+            <!-- Halo du point actif -->
+            <circle id="scrub-halo" cx="0" cy="0" r="12" fill="#58CC02" opacity="0.22" visibility="hidden" />
+            <!-- Point curseur -->
+            <circle id="scrub-dot" cx="0" cy="0" r="6.5" fill="#FFFFFF" stroke="#58CC02" stroke-width="4" visibility="hidden" />
+          </svg>
+        </div>
+
+        <!-- Boutons de période -->
+        <div class="timeframe-row">
+          <button class="btn-3d tf-btn" data-tf="1S" onclick="selectTimeframe('1S')">1S</button>
+          <button class="btn-3d tf-btn" data-tf="1M" onclick="selectTimeframe('1M')">1M</button>
+          <button class="btn-3d tf-btn active" data-tf="1A" onclick="selectTimeframe('1A')">1A</button>
+          <button class="btn-3d tf-btn" data-tf="5A" onclick="selectTimeframe('5A')">5A</button>
+        </div>
+      </section>
+
+      <!-- 2. WIDGET MASCOTTE : PIP LE PINGOUIN -->
+      <section class="pip-widget" aria-live="polite">
+        <div id="pip-avatar-box" class="pip-avatar-box">
+          <!-- SVG Pip généré dynamiquement selon son humeur ('happy', 'curious', 'alert') -->
+          <div id="pip-svg-container"></div>
+        </div>
+        <div class="pip-speech">
+          <div class="pip-name-tag">
+            <span>🐧 Pip le Pingouin</span>
+          </div>
+          <p id="pip-message" class="pip-text">
+            Salut ! Clique sur les onglets ou glisse ton doigt sur la courbe pour décoder Alphabet sans prise de tête.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. ONGLETS TACTILES -->
+      <nav class="tabs-bar" aria-label="Sections de la fiche">
+        <button id="tab-btn-0" class="btn-3d tab-btn active" onclick="selectTab(0)">
+          <span class="tab-emoji">👀</span>
+          <span id="tab-label-0">Aperçu</span>
+        </button>
+        <button id="tab-btn-1" class="btn-3d tab-btn" onclick="selectTab(1)">
+          <span class="tab-emoji">🧩</span>
+          <span id="tab-label-1">Chiffres Clés</span>
+        </button>
+        <button id="tab-btn-2" class="btn-3d tab-btn" onclick="selectTab(2)">
+          <span class="tab-emoji" id="tab-emoji-2">🚀</span>
+          <span id="tab-label-2">Earnings</span>
+        </button>
+      </nav>
+
+      <!-- 4. CONTENU DYNAMIQUE DES ONGLETS -->
+      <div id="tab-content"></div>
+
+      <p class="mini-footer">
+        Kubo Démo V1 • Données illustratives à but éducatif uniquement (aucun conseil financier).
+      </p>
+    </main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       DONNÉES DE DÉMONSTRATION (ALPHABET GOOGL & XEQT ETF)
+       ========================================================================== */
+    const ASSETS = {
+      GOOGL: {
+        id: 'GOOGL',
+        name: 'Alphabet Inc.',
+        tickerLine: 'NASDAQ : GOOGL • Données de démo',
+        currency: '$ US',
+        avatarLetter: 'G',
+        avatarColor: '#1CB0F6',
+        tab3Label: 'Earnings',
+        tab3Emoji: '🚀',
+        introPip: 'Salut ! Alphabet est la maison-mère de Google. Glisse sur la courbe ou explore les onglets ci-dessous !',
+        timeframes: {
+          '1S': {
+            delta: -1.8,
+            dates: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Auj.'],
+            points: [185.8, 186.4, 184.1, 181.2, 183.0, 182.4]
+          },
+          '1M': {
+            delta: 4.6,
+            dates: ['Sem. 1', 'Sem. 2', 'Sem. 3', 'Sem. 4', 'Auj.'],
+            points: [174.3, 176.8, 173.9, 179.5, 182.4]
+          },
+          '1A': {
+            delta: 18.4,
+            dates: ['Nov', 'Jan', 'Mar', 'Mai', 'Juil', 'Sep', 'Auj.'],
+            points: [154.0, 161.5, 158.2, 172.0, 184.5, 175.8, 182.4]
+          },
+          '5A': {
+            delta: 112.5,
+            dates: ['2022', '2023', '2024', '2025', '2026'],
+            points: [85.8, 108.4, 146.2, 169.5, 182.4]
+          }
+        },
+        overview: {
+          summary: 'Alphabet est le géant derrière <span class="highlight-chip">Google</span>, <span class="highlight-chip">YouTube</span> et <span class="highlight-chip">Google Cloud</span>. Son métier principal ? Vendre de la publicité ultra-ciblée quand tu fais une recherche ou regardes une vidéo.',
+          barTitle: '💰 D’où vient leur argent ?',
+          bars: [
+            { label: 'Recherche Google & Pub', pct: 57, color: '#1CB0F6' },
+            { label: 'Autres (Android, Play, Pixel)', pct: 20, color: '#CE82FF' },
+            { label: 'Google Cloud (serveurs & IA)', pct: 12, color: '#58CC02' },
+            { label: 'YouTube (pub & abonnements)', pct: 11, color: '#FF4B4B' }
+          ],
+          pipTip: 'Même si on parle beaucoup d’IA et de Cloud, plus de la moitié des revenus d’Alphabet viennent encore de la bonne vieille pub Google !'
+        },
+        stats: [
+          {
+            id: 'pe',
+            label: 'Ratio P/E',
+            value: '24,2x',
+            color: 'blue',
+            pipMood: 'curious',
+            pipComment: 'Le P/E, c’est un peu le "prix au kilo" d’une action. Regarde la nuance en jaune, c’est la partie la plus importante !',
+            plain: 'À ce prix, il faudrait environ 24 ans de bénéfices actuels pour rembourser ton investissement.',
+            contextText: 'Alphabet coûte un peu moins cher que la moyenne des géants Tech, mais plus que la moyenne globale de la bourse.',
+            compare: [
+              { name: 'Alphabet', valText: '24,2x', pct: 68, color: '#1CB0F6' },
+              { name: 'Secteur Tech', valText: '29,5x', pct: 84, color: '#94A0B5' },
+              { name: 'S&P 500', valText: '21,0x', pct: 58, color: '#CBD3DF' }
+            ],
+            nuance: 'Un P/E bas n’est pas toujours un rabais : ça peut vouloir dire que les investisseurs pensent que l’entreprise va ralentir.'
+          },
+          {
+            id: 'margin',
+            label: 'Marge Nette',
+            value: '26,4 %',
+            color: 'green',
+            pipMood: 'happy',
+            pipComment: '26 % de marge nette, c’est énorme ! Une épicerie tourne souvent autour de 3 % seulement.',
+            plain: 'Sur chaque tranche de 100 $ de ventes, Alphabet garde 26,40 $ de profit pur après avoir payé tous ses frais et impôts.',
+            contextText: 'Les logiciels et la pub en ligne coûtent peu à dupliquer, d’où ces marges très élevées.',
+            compare: [
+              { name: 'Alphabet', valText: '26,4 %', pct: 82, color: '#58CC02' },
+              { name: 'Secteur Tech', valText: '21,0 %', pct: 66, color: '#94A0B5' },
+              { name: 'Moy. Bourse', valText: '11,5 %', pct: 36, color: '#CBD3DF' }
+            ],
+            nuance: 'Des marges aussi hautes attirent la concurrence et les régulateurs. Rien ne garantit qu’elles resteront à ce niveau pour toujours.'
+          },
+          {
+            id: 'cash',
+            label: 'Cash vs Dette',
+            value: 'Solide',
+            color: 'purple',
+            pipMood: 'happy',
+            pipComment: 'Alphabet a beaucoup plus d’argent liquide en banque que de dettes. C’est un sacré coussin de sécurité !',
+            plain: 'L’entreprise a environ 95 G$ en caisse pour seulement 28 G$ de dettes. Elle pourrait tout rembourser demain matin.',
+            contextText: 'Contrairement à beaucoup d’entreprises endettées, Alphabet ne souffre pas quand les taux d’intérêt montent.',
+            compare: [
+              { name: 'Cash dispo', valText: '95 G$', pct: 90, color: '#CE82FF' },
+              { name: 'Dette totale', valText: '28 G$', pct: 27, color: '#FF4B4B' }
+            ],
+            nuance: 'Trop de cash qui dort n’est pas idéal non plus : les investisseurs veulent voir cet argent réinvesti intelligemment (ex. serveurs IA).'
+          },
+          {
+            id: 'mcap',
+            label: 'Capitalisation',
+            value: '2,25 T$',
+            color: 'yellow',
+            pipMood: 'curious',
+            pipComment: '2,25 mille milliards de dollars ! Ça fait partie des plus grosses entreprises de toute la planète.',
+            plain: 'C’est le prix total pour acheter 100 % d’Alphabet aujourd’hui (prix d’une action × nombre total d’actions).',
+            contextText: 'Une entreprise géante ("Mega-Cap") est généralement plus stable qu’une petite boîte, mais plus difficile à faire doubler vite.',
+            compare: [
+              { name: 'Alphabet', valText: '2,25 T$', pct: 75, color: '#FFC800' },
+              { name: 'Top 1 US', valText: '3,20 T$', pct: 100, color: '#94A0B5' },
+              { name: 'Moy. S&P', valText: '0,10 T$', pct: 12, color: '#CBD3DF' }
+            ],
+            nuance: 'Attention : le prix d’une seule action (182 $) ne veut rien dire tout seul. C’est la capitalisation totale qui indique la vraie taille !'
+          }
+        ],
+        earnings: {
+          quarters: [
+            { q: 'T1', expected: 1.51, actual: 1.89, diff: '+25 %' },
+            { q: 'T2', expected: 1.84, actual: 1.89, diff: '+3 %' },
+            { q: 'T3', expected: 1.85, actual: 2.12, diff: '+15 %' },
+            { q: 'T4', expected: 2.01, actual: 2.15, diff: '+7 %' }
+          ],
+          quiz: {
+            question: 'En octobre, Alphabet annonce des profits records, mais l’action chute de -4 % le lendemain. À ton avis, pourquoi ?',
+            options: [
+              {
+                letter: 'A',
+                text: 'Les investisseurs ont simplement paniqué sans regarder les chiffres.',
+                isCorrect: false,
+                feedback: 'Pas tout à fait ! En bourse, les gros mouvements après des résultats ont presque toujours une raison liée au futur.'
+              },
+              {
+                letter: 'B',
+                text: 'Leurs prévisions pour le trimestre suivant étaient plus faibles que prévu.',
+                isCorrect: true,
+                feedback: 'Bravo ! La bourse regarde toujours vers le futur, pas le passé. Même avec un trimestre record, si la suite ralentit, le prix ajuste.'
+              }
+            ]
+          }
+        }
+      },
+
+      XEQT: {
+        id: 'XEQT',
+        name: 'iShares Core Equity ETF',
+        tickerLine: 'TSX : XEQT • Données de démo',
+        currency: '$ CA',
+        avatarLetter: 'X',
+        avatarColor: '#58CC02',
+        tab3Label: 'Composition',
+        tab3Emoji: '🌍',
+        introPip: 'XEQT n’est pas une seule entreprise : c’est un panier géant de ~9 000 actions mondiales. Pas besoin d’onglet Earnings ici !',
+        timeframes: {
+          '1S': {
+            delta: 0.9,
+            dates: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Auj.'],
+            points: [33.85, 33.92, 33.88, 34.02, 34.10, 34.15]
+          },
+          '1M': {
+            delta: 2.4,
+            dates: ['Sem. 1', 'Sem. 2', 'Sem. 3', 'Sem. 4', 'Auj.'],
+            points: [33.35, 33.58, 33.42, 33.90, 34.15]
+          },
+          '1A': {
+            delta: 16.2,
+            dates: ['Nov', 'Jan', 'Mar', 'Mai', 'Juil', 'Sep', 'Auj.'],
+            points: [29.40, 30.25, 31.10, 31.85, 32.90, 33.40, 34.15]
+          },
+          '5A': {
+            delta: 56.8,
+            dates: ['2022', '2023', '2024', '2025', '2026'],
+            points: [21.78, 24.10, 28.45, 31.60, 34.15]
+          }
+        },
+        overview: {
+          summary: 'Un seul achat = <span class="highlight-chip">~9 000 entreprises</span> dans le monde entier (États-Unis, Canada, Europe, Asie). Pas besoin de deviner qui sera le prochain gagnant.',
+          pipTip: 'C’est la magie de la diversification : si une compagnie fait faillite demain, elle pèse tellement peu dans le panier que tu ne le sens presque pas.'
+        },
+        stats: [
+          {
+            id: 'mer',
+            label: 'Frais (MER)',
+            value: '0,20 %',
+            color: 'green',
+            pipMood: 'happy',
+            pipComment: '0,20 % par année, c’est ultra bas ! Les vieux fonds bancaires coûtent souvent 10 fois plus cher.',
+            plain: 'Pour chaque 1 000 $ investis, le gestionnaire prélève seulement 2 $ par an pour gérer et rééquilibrer le panier.',
+            contextText: 'Moins tu paies de frais chaque année, plus ton argent travaille pour toi sur le long terme.',
+            compare: [
+              { name: 'XEQT (ETF)', valText: '0,20 %', pct: 10, color: '#58CC02' },
+              { name: 'Fonds actifs', valText: '0,85 %', pct: 42, color: '#94A0B5' },
+              { name: 'Fonds banque', valText: '2,10 %', pct: 95, color: '#FF4B4B' }
+            ],
+            nuance: 'Des frais bas ne protègent pas contre une baisse de la bourse : ils garantissent juste que tu ne perds pas d’argent en commissions inutiles.'
+          },
+          {
+            id: 'div',
+            label: 'Dividende',
+            value: '2,05 %',
+            color: 'blue',
+            pipMood: 'curious',
+            pipComment: 'XEQT te verse une petite somme 4 fois par année, issue des profits des entreprises du panier.',
+            plain: 'Pour 10 000 $ investis, tu reçois environ 205 $ par an en espèces, automatiquement distribués chaque trimestre.',
+            contextText: 'XEQT vise surtout la croissance globale, donc son dividende est modéré comparé à des fonds spécialisés.',
+            compare: [
+              { name: 'XEQT', valText: '2,05 %', pct: 45, color: '#1CB0F6' },
+              { name: 'Fonds Divid.', valText: '4,20 %', pct: 88, color: '#94A0B5' },
+              { name: 'Tech US', valText: '0,70 %', pct: 18, color: '#CBD3DF' }
+            ],
+            nuance: 'Un dividende n’est pas de l’argent "gratuit" : le jour où il est versé, le prix de l’ETF baisse d’un montant équivalent.'
+          },
+          {
+            id: 'vol',
+            label: 'Volatilité',
+            value: '100 % Actions',
+            color: 'coral',
+            pipMood: 'alert',
+            pipComment: 'Attention ! 100 % actions veut dire que ça peut secouer fort (-20 % ou -30 %) lors d’une mauvaise année.',
+            plain: 'Il n’y a aucune obligation (coussin sécuritaire) dans XEQT. C’est fait pour un horizon long (10 ans et plus).',
+            contextText: 'Plus de risque à court terme offre généralement un meilleur potentiel de rendement à long terme.',
+            compare: [
+              { name: 'XEQT (100%)', valText: 'Élevée', pct: 92, color: '#FF4B4B' },
+              { name: 'XGRO (80%)', valText: 'Moy.+', pct: 72, color: '#FFC800' },
+              { name: 'XBAL (60%)', valText: 'Modérée', pct: 52, color: '#58CC02' }
+            ],
+            nuance: 'Si tu as besoin de cet argent dans 2 ans pour une mise de fonds, un ETF 100 % actions peut être trop risqué.'
+          },
+          {
+            id: 'aum',
+            label: 'Actifs gérés',
+            value: '5,4 G$',
+            color: 'yellow',
+            pipMood: 'happy',
+            pipComment: 'Plus de 5 milliards de dollars investis par des gens dedans ! C’est un fonds très populaire et facile à échanger.',
+            plain: 'C’est le montant total d’argent confié à cet ETF par l’ensemble de ses investisseurs.',
+            contextText: 'Un gros ETF a moins de risque de fermer et offre des écarts de prix très serrés quand on l’achète ou le vend.',
+            compare: [
+              { name: 'XEQT', valText: '5,4 G$', pct: 85, color: '#FFC800' },
+              { name: 'Seuil confort', valText: '0,5 G$', pct: 18, color: '#CBD3DF' }
+            ],
+            nuance: 'La taille d’un ETF indique sa popularité et sa liquidité, pas sa performance future.'
+          }
+        ],
+        composition: {
+          regions: [
+            { label: '🇺🇸 États-Unis', pct: 45, color: '#1CB0F6' },
+            { label: '🇨🇦 Canada', pct: 25, color: '#FF4B4B' },
+            { label: '🇪🇺 International développé', pct: 25, color: '#58CC02' },
+            { label: '🌏 Marchés émergents', pct: 5, color: '#FFC800' }
+          ],
+          top5: [
+            { name: 'Apple', country: 'États-Unis • Tech', weight: '3,1 %' },
+            { name: 'Microsoft', country: 'États-Unis • Tech', weight: '2,9 %' },
+            { name: 'Nvidia', country: 'États-Unis • IA & Puces', weight: '2,7 %' },
+            { name: 'Banque Royale (RBC)', country: 'Canada • Finance', weight: '1,8 %' },
+            { name: 'Amazon', country: 'États-Unis • Commerce', weight: '1,7 %' }
+          ]
+        }
+      }
+    };
+
+    /* ==========================================================================
+       ÉTAT GLOBAL DE L'APPLICATION
+       ========================================================================== */
+    const state = {
+      assetId: 'GOOGL',
+      timeframe: '1A',
+      tabIndex: 0,
+      selectedStatId: 'pe',
+      quizAnswered: null, // null | 'A' | 'B'
+      isScrubbing: false
+    };
+
+    /* ==========================================================================
+       RENDU DE PIP LE PINGOUIN (3 HUMEURS SVG : happy, curious, alert)
+       ========================================================================== */
+    function renderPip(mood = 'happy', message = null) {
+      const box = document.getElementById('pip-avatar-box');
+      const container = document.getElementById('pip-svg-container');
+      const msgEl = document.getElementById('pip-message');
+
+      box.className = 'pip-avatar-box' + (mood === 'curious' ? ' mood-curious' : mood === 'alert' ? ' mood-alert' : '');
+
+      let eyesSVG = '';
+      let beakSVG = '';
+      let extraSVG = '';
+
+      if (mood === 'happy') {
+        // Yeux souriants derrière les petites lunettes rondes
+        eyesSVG = `
+          <path d="M21 29 Q24 25 27 29" stroke="#2B3445" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M37 29 Q40 25 43 29" stroke="#2B3445" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        `;
+        beakSVG = `<path d="M28 34 Q32 39 36 34 Q32 32 28 34 Z" fill="#FFC800" stroke="#E5A400" stroke-width="1.4" stroke-linejoin="round"/>`;
+      } else if (mood === 'curious') {
+        // Pupilles curieuses vers la droite + sourcil levé
+        eyesSVG = `
+          <circle cx="25" cy="28" r="2.4" fill="#2B3445"/>
+          <circle cx="41" cy="28" r="2.4" fill="#2B3445"/>
+          <path d="M36 21 Q40 18.5 44 21" stroke="#2B3445" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        `;
+        beakSVG = `<ellipse cx="32" cy="35.5" rx="4.2" ry="2.6" fill="#FFC800" stroke="#E5A400" stroke-width="1.4"/>`;
+        extraSVG = `<text x="50" y="17" font-size="13" font-weight="900" fill="#A568CC">?</text>`;
+      } else {
+        // Humeur alert : grands yeux + petit point d'exclamation
+        eyesSVG = `
+          <circle cx="24" cy="28.5" r="2.8" fill="#2B3445"/>
+          <circle cx="23.2" cy="27.6" r="0.9" fill="#FFFFFF"/>
+          <circle cx="40" cy="28.5" r="2.8" fill="#2B3445"/>
+          <circle cx="39.2" cy="27.6" r="0.9" fill="#FFFFFF"/>
+        `;
+        beakSVG = `<circle cx="32" cy="36" r="3.2" fill="#FF9600" stroke="#D97B00" stroke-width="1.4"/>`;
+        extraSVG = `
+          <circle cx="53" cy="14" r="7.5" fill="#FF4B4B"/>
+          <text x="53" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">!</text>
+        `;
+      }
+
+      container.innerHTML = `
+        <svg class="pip-svg pop" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <!-- Corps rond du pingouin -->
+          <ellipse cx="32" cy="38" rx="22" ry="21" fill="#2B3445"/>
+          <!-- Petites ailes -->
+          <ellipse cx="11" cy="40" rx="5" ry="9" transform="rotate(14 11 40)" fill="#2B3445"/>
+          <ellipse cx="53" cy="40" rx="5" ry="9" transform="rotate(-14 53 40)" fill="#2B3445"/>
+          <!-- Ventre blanc -->
+          <ellipse cx="32" cy="43" rx="15" ry="14" fill="#FFFFFF"/>
+          <!-- Visage blanc -->
+          <circle cx="24" cy="29" r="8.5" fill="#FFFFFF"/>
+          <circle cx="40" cy="29" r="8.5" fill="#FFFFFF"/>
+          <!-- Joues roses -->
+          <ellipse cx="17.5" cy="34.5" rx="3" ry="1.8" fill="#FFB8C6" opacity="0.85"/>
+          <ellipse cx="46.5" cy="34.5" rx="3" ry="1.8" fill="#FFB8C6" opacity="0.85"/>
+          <!-- Yeux dynamiques -->
+          ${eyesSVG}
+          <!-- Petites lunettes rondes de Pip -->
+          <circle cx="24" cy="28.5" r="6.8" stroke="#1CB0F6" stroke-width="2.4" fill="rgba(255,255,255,0.12)"/>
+          <circle cx="40" cy="28.5" r="6.8" stroke="#1CB0F6" stroke-width="2.4" fill="rgba(255,255,255,0.12)"/>
+          <line x1="30.8" y1="28.5" x2="33.2" y2="28.5" stroke="#1CB0F6" stroke-width="2.4"/>
+          <!-- Bec -->
+          ${beakSVG}
+          <!-- Petites pattes -->
+          <ellipse cx="24" cy="58" rx="5" ry="2.8" fill="#FFC800"/>
+          <ellipse cx="40" cy="58" rx="5" ry="2.8" fill="#FFC800"/>
+          <!-- Accessoire humeur -->
+          ${extraSVG}
+        </svg>
+      `;
+
+      if (message !== null) {
+        msgEl.textContent = message;
+      }
+    }
+
+    /* ==========================================================================
+       FORMATAGE DES PRIX EN FRANÇAIS
+       ========================================================================== */
+    function formatPrice(value, currency) {
+      return value.toFixed(2).replace('.', ',') + ' ' + currency;
+    }
+
+    function formatDelta(delta) {
+      const sign = delta >= 0 ? '+' : '';
+      const arrow = delta >= 0 ? '▲' : '▼';
+      return `${arrow} ${sign}${delta.toFixed(1).replace('.', ',')} %`;
+    }
+
+    /* ==========================================================================
+       GRAPHIQUE SVG INTERACTIF + SCRUBBING SOURIS & TACTILE
+       ========================================================================== */
+    let currentChartCoords = [];
+
+    function renderChart() {
+      const asset = ASSETS[state.assetId];
+      const tfData = asset.timeframes[state.timeframe];
+      const pts = tfData.points;
+      const isPositive = tfData.delta >= 0;
+
+      const strokeColor = isPositive ? '#58CC02' : '#FF4B4B';
+
+      // Mise à jour en-tête prix
+      const latestPrice = pts[pts.length - 1];
+      document.getElementById('hero-price').textContent = formatPrice(latestPrice, asset.currency);
+
+      const deltaEl = document.getElementById('hero-delta');
+      deltaEl.textContent = formatDelta(tfData.delta);
+      deltaEl.className = 'delta-badge ' + (isPositive ? 'up' : 'down');
+
+      document.getElementById('scrub-date').textContent = `Période : ${state.timeframe} • Dernier cours simulé`;
+
+      // Calcul des coordonnées dans le viewBox 360x150
+      const width = 360;
+      const height = 150;
+      const padX = 10;
+      const padY = 18;
+
+      const minVal = Math.min(...pts);
+      const maxVal = Math.max(...pts);
+      const range = maxVal - minVal || 1;
+
+      currentChartCoords = pts.map((val, i) => {
+        const x = padX + (i / (pts.length - 1)) * (width - padX * 2);
+        const y = height - padY - ((val - minVal) / range) * (height - padY * 2);
+        return { x, y, val, date: tfData.dates[i] };
+      });
+
+      // Courbe lissée (Catmull-Rom / quadratique douce)
+      let lineD = `M ${currentChartCoords[0].x} ${currentChartCoords[0].y}`;
+      for (let i = 0; i < currentChartCoords.length - 1; i++) {
+        const curr = currentChartCoords[i];
+        const next = currentChartCoords[i + 1];
+        const midX = (curr.x + next.x) / 2;
+        lineD += ` C ${midX} ${curr.y}, ${midX} ${next.y}, ${next.x} ${next.y}`;
+      }
+
+      const lastPt = currentChartCoords[currentChartCoords.length - 1];
+      const areaD = `${lineD} L ${lastPt.x} ${height} L ${currentChartCoords[0].x} ${height} Z`;
+
+      document.getElementById('chart-line').setAttribute('d', lineD);
+      document.getElementById('chart-line').setAttribute('stroke', strokeColor);
+      document.getElementById('chart-area').setAttribute('d', areaD);
+
+      document.getElementById('grad-stop-1').setAttribute('stop-color', strokeColor);
+      document.getElementById('grad-stop-2').setAttribute('stop-color', strokeColor);
+      document.getElementById('scrub-halo').setAttribute('fill', strokeColor);
+      document.getElementById('scrub-dot').setAttribute('stroke', strokeColor);
+
+      hideScrubCursor();
+    }
+
+    function hideScrubCursor() {
+      document.getElementById('scrub-line').setAttribute('visibility', 'hidden');
+      document.getElementById('scrub-halo').setAttribute('visibility', 'hidden');
+      document.getElementById('scrub-dot').setAttribute('visibility', 'hidden');
+    }
+
+    function handleChartScrub(clientX) {
+      const container = document.getElementById('chart-container');
+      const rect = container.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+
+      const idx = Math.round(relX * (currentChartCoords.length - 1));
+      const pt = currentChartCoords[idx];
+      if (!pt) return;
+
+      const asset = ASSETS[state.assetId];
+      const firstVal = currentChartCoords[0].val;
+      const pctFromStart = ((pt.val - firstVal) / firstVal) * 100;
+
+      // Déplacer le curseur SVG
+      const line = document.getElementById('scrub-line');
+      const halo = document.getElementById('scrub-halo');
+      const dot = document.getElementById('scrub-dot');
+
+      line.setAttribute('x1', pt.x);
+      line.setAttribute('x2', pt.x);
+      line.setAttribute('visibility', 'visible');
+
+      halo.setAttribute('cx', pt.x);
+      halo.setAttribute('cy', pt.y);
+      halo.setAttribute('visibility', 'visible');
+
+      dot.setAttribute('cx', pt.x);
+      dot.setAttribute('cy', pt.y);
+      dot.setAttribute('visibility', 'visible');
+
+      // Masquer le petit hint après la première interaction
+      document.getElementById('chart-hint').style.opacity = '0';
+
+      // Mettre à jour prix & date en direct
+      document.getElementById('hero-price').textContent = formatPrice(pt.val, asset.currency);
+      const deltaEl = document.getElementById('hero-delta');
+      deltaEl.textContent = formatDelta(pctFromStart);
+      deltaEl.className = 'delta-badge ' + (pctFromStart >= 0 ? 'up' : 'down');
+      document.getElementById('scrub-date').textContent = `Point inspecté : ${pt.date} (vs début ${state.timeframe})`;
+
+      // Réaction mini de Pip pendant le scrub
+      if (pctFromStart < -1.5) {
+        renderPip('alert', `Oups, petite baisse ici (${pt.date}) ! En bourse, même les grandes valeurs ne montent jamais en ligne droite.`);
+      } else if (pctFromStart > 10) {
+        renderPip('happy', `Belle envolée à ce moment-là (${pt.date}) : ${formatPrice(pt.val, asset.currency)} !`);
+      } else {
+        renderPip('curious', `Tu observes le cours de ${pt.date} : ${formatPrice(pt.val, asset.currency)}. Relâche pour revenir à aujourd’hui.`);
+      }
+    }
+
+    function resetScrub() {
+      if (!state.isScrubbing) return;
+      state.isScrubbing = false;
+      renderChart();
+    }
+
+    function setupChartEvents() {
+      const container = document.getElementById('chart-container');
+
+      // Souris
+      container.addEventListener('mousedown', (e) => {
+        state.isScrubbing = true;
+        handleChartScrub(e.clientX);
+      });
+      container.addEventListener('mousemove', (e) => {
+        if (state.isScrubbing || e.buttons === 1) {
+          state.isScrubbing = true;
+          handleChartScrub(e.clientX);
+        } else {
+          // Permet aussi le survol direct sur desktop
+          state.isScrubbing = true;
+          handleChartScrub(e.clientX);
+        }
+      });
+      container.addEventListener('mouseleave', resetScrub);
+      window.addEventListener('mouseup', resetScrub);
+
+      // Tactile (mobile)
+      container.addEventListener('touchstart', (e) => {
+        state.isScrubbing = true;
+        if (e.touches[0]) handleChartScrub(e.touches[0].clientX);
+      }, { passive: true });
+      container.addEventListener('touchmove', (e) => {
+        if (!state.isScrubbing) return;
+        if (e.touches[0]) handleChartScrub(e.touches[0].clientX);
+      }, { passive: true });
+      container.addEventListener('touchend', resetScrub);
+    }
+
+    /* ==========================================================================
+       RENDU DES 3 ONGLETS SELON L'ACTIF (ACTION vs ETF)
+       ========================================================================== */
+    function renderTabContent() {
+      const asset = ASSETS[state.assetId];
+      const container = document.getElementById('tab-content');
+
+      // ONGLET 1 : APERÇU
+      if (state.tabIndex === 0) {
+        let barsHtml = '';
+        if (asset.overview.bars) {
+          barsHtml = `
+            <section class="card">
+              <h2 class="section-title">${asset.overview.barTitle}</h2>
+              <div class="bar-list">
+                ${asset.overview.bars.map(b => `
+                  <div>
+                    <div class="bar-item-header">
+                      <span>${b.label}</span>
+                      <span class="bar-pct">${b.pct} %</span>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill" style="width: ${b.pct}%; background: ${b.color};"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="tab-panel">
+            <section class="card">
+              <h2 class="section-title">⚡ En 2 secondes</h2>
+              <p class="plain-text">${asset.overview.summary}</p>
+            </section>
+            ${barsHtml}
+          </div>
+        `;
+        renderPip('happy', asset.overview.pipTip);
+      }
+
+      // ONGLET 2 : CHIFFRES CLÉS (GRILLE 2x2 + CARTE EXPLICATIVE 3 ÉTAGES)
+      else if (state.tabIndex === 1) {
+        const activeStat = asset.stats.find(s => s.id === state.selectedStatId) || asset.stats[0];
+        state.selectedStatId = activeStat.id;
+
+        container.innerHTML = `
+          <div class="tab-panel">
+            <div class="stats-grid">
+              ${asset.stats.map(s => `
+                <button class="btn-3d stat-tile tile-${s.color} ${s.id === activeStat.id ? 'selected' : ''}" onclick="selectStat('${s.id}')">
+                  <span class="stat-tile-label">${s.label}</span>
+                  <span class="stat-tile-value">${s.value}</span>
+                  <span class="stat-tile-tap">${s.id === activeStat.id ? '✓ Sélectionné' : 'Touchez pour décoder'}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Carte explicative en 3 étages -->
+            <section class="explainer-card accent-${activeStat.color}" aria-live="polite">
+              <div class="explainer-header">
+                <span class="explainer-title">${activeStat.label}</span>
+                <span class="explainer-badge">${activeStat.value}</span>
+              </div>
+
+              <div class="tier-block">
+                <div class="tier-label">💡 En clair</div>
+                <p class="tier-body">${activeStat.plain}</p>
+              </div>
+
+              <div class="tier-block">
+                <div class="tier-label">📊 Le contexte</div>
+                <p class="tier-body">${activeStat.contextText}</p>
+                <div class="compare-box">
+                  ${activeStat.compare.map(c => `
+                    <div class="compare-row">
+                      <span>${c.name}</span>
+                      <div class="compare-track">
+                        <div class="compare-fill" style="width: ${c.pct}%; background: ${c.color};"></div>
+                      </div>
+                      <span style="text-align:right;">${c.valText}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="tier-block">
+                <div class="tier-label">⚠️ La nuance</div>
+                <div class="nuance-box">
+                  <p class="tier-body" style="color: #5C4200;">${activeStat.nuance}</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+        renderPip(activeStat.pipMood, activeStat.pipComment);
+      }
+
+      // ONGLET 3 : EARNINGS (POUR ALPHABET) OU COMPOSITION (POUR XEQT)
+      else if (state.tabIndex === 2) {
+        if (state.assetId === 'GOOGL') {
+          const maxE = 2.3;
+          const quiz = asset.earnings.quiz;
+          const chosenOpt = quiz.options.find(o => o.letter === state.quizAnswered);
+
+          container.innerHTML = `
+            <div class="tab-panel">
+              <section class="card">
+                <h2 class="section-title">📈 Bénéfices par action (4 derniers trimestres)</h2>
+                <div class="earnings-legend">
+                  <span><i class="legend-dot" style="background:#CBD3DF;"></i>Attendu</span>
+                  <span><i class="legend-dot" style="background:#58CC02;"></i>Résultat réel</span>
+                </div>
+                <div class="quarters-grid">
+                  ${asset.earnings.quarters.map(item => {
+                    const hExp = Math.round((item.expected / maxE) * 100);
+                    const hAct = Math.round((item.actual / maxE) * 100);
+                    return `
+                      <div class="quarter-col">
+                        <span class="beat-pill">Battu ${item.diff}</span>
+                        <div class="bars-pair">
+                          <div class="e-bar expected" style="height: ${hExp}%;" title="Attendu : ${item.expected} $"></div>
+                          <div class="e-bar actual" style="height: ${hAct}%;" title="Réel : ${item.actual} $"></div>
+                        </div>
+                        <span class="quarter-label">${item.q}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+
+              <!-- Mini-Scénario interactif de Pip -->
+              <section class="quiz-card">
+                <span class="quiz-badge">⚡ Mini-scénario de Pip • 15 sec</span>
+                <p class="quiz-question">${quiz.question}</p>
+                <div class="quiz-options">
+                  ${quiz.options.map(opt => {
+                    let cls = '';
+                    if (state.quizAnswered === opt.letter) {
+                      cls = opt.isCorrect ? 'correct' : 'wrong';
+                    } else if (state.quizAnswered && opt.isCorrect) {
+                      cls = 'correct';
+                    }
+                    return `
+                      <button class="btn-3d quiz-opt-btn ${cls}" onclick="answerQuiz('${opt.letter}')" ${state.quizAnswered ? 'disabled' : ''}>
+                        <span class="quiz-letter">${opt.letter}</span>
+                        <span>${opt.text}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${chosenOpt ? `
+                  <div class="quiz-feedback ${chosenOpt.isCorrect ? 'good' : 'bad'}">
+                    ${chosenOpt.isCorrect ? '🎉 ' : '💡 '} ${chosenOpt.feedback}
+                    <div>
+                      <button class="btn-3d retry-btn" onclick="resetQuiz()">Rejouer le scénario</button>
+                    </div>
+                  </div>
+                ` : ''}
+              </section>
+            </div>
+          `;
+
+          if (!chosenOpt) {
+            renderPip('curious', 'Alphabet bat souvent les attentes des analystes, mais regarde le mini-scénario en bas : la bourse cache un piège classique !');
+          }
+        } else {
+          // XEQT : Onglet Composition
+          const comp = asset.composition;
+          container.innerHTML = `
+            <div class="tab-panel">
+              <section class="card">
+                <h2 class="section-title">🌍 Répartition géographique</h2>
+                <div class="bar-list">
+                  ${comp.regions.map(r => `
+                    <div>
+                      <div class="bar-item-header">
+                        <span>${r.label}</span>
+                        <span class="bar-pct">${r.pct} %</span>
+                      </div>
+                      <div class="bar-track">
+                        <div class="bar-fill" style="width: ${r.pct}%; background: ${r.color};"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                <h2 class="section-title">🧺 Top 5 dans le panier</h2>
+                <p class="plain-text" style="margin-bottom: 12px; font-size: 0.86rem;">
+                  Même la plus grosse entreprise du monde ne pèse qu’environ 3 % dans XEQT : aucun titre isolé ne peut faire couler ton panier.
+                </p>
+                <div class="holdings-list">
+                  ${comp.top5.map((h, i) => `
+                    <div class="holding-row">
+                      <div class="holding-left">
+                        <span class="holding-rank">${i + 1}</span>
+                        <div>
+                          <div class="holding-name">${h.name}</div>
+                          <div class="holding-country">${h.country}</div>
+                        </div>
+                      </div>
+                      <span class="holding-weight">${h.weight}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            </div>
+          `;
+          renderPip('happy', 'Regarde le Top 5 : même si une géante Tech chute de 50 %, l’impact total sur XEQT reste minuscule !');
+        }
+      }
+    }
+
+    /* ==========================================================================
+       ACTIONS UTILISATEUR
+       ========================================================================== */
+    function selectAsset(assetId) {
+      if (state.assetId === assetId) return;
+      state.assetId = assetId;
+      state.tabIndex = 0;
+      state.selectedStatId = ASSETS[assetId].stats[0].id;
+      state.quizAnswered = null;
+
+      // Mettre à jour les boutons du switcher
+      const btnGoogl = document.getElementById('switch-googl');
+      const btnXeqt = document.getElementById('switch-xeqt');
+      btnGoogl.className = 'btn-3d switcher-btn' + (assetId === 'GOOGL' ? ' active-blue' : '');
+      btnXeqt.className = 'btn-3d switcher-btn' + (assetId === 'XEQT' ? ' active-green' : '');
+
+      // Mettre à jour le hero
+      const asset = ASSETS[assetId];
+      const avatar = document.getElementById('hero-avatar');
+      avatar.textContent = asset.avatarLetter;
+      avatar.style.background = asset.avatarColor;
+      document.getElementById('hero-name').textContent = asset.name;
+      document.getElementById('hero-ticker').textContent = asset.tickerLine;
+
+      // Adapter le libellé du 3e onglet (Earnings vs Composition)
+      document.getElementById('tab-label-2').textContent = asset.tab3Label;
+      document.getElementById('tab-emoji-2').textContent = asset.tab3Emoji;
+
+      updateTabButtons();
+      renderChart();
+      renderTabContent();
+      renderPip('happy', asset.introPip);
+    }
+
+    function selectTimeframe(tf) {
+      state.timeframe = tf;
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tf === tf);
+      });
+      renderChart();
+      const delta = ASSETS[state.assetId].timeframes[tf].delta;
+      if (delta < 0) {
+        renderPip('alert', `Sur ${tf}, c’est un peu dans le rouge (${formatDelta(delta)}). Pense à dézoomer sur 1A ou 5A pour voir la tendance !`);
+      } else {
+        renderPip('happy', `Vue sur ${tf} activée ! Glisse sur la courbe pour voir l’évolution point par point.`);
+      }
+    }
+
+    function selectTab(index) {
+      state.tabIndex = index;
+      updateTabButtons();
+      renderTabContent();
+    }
+
+    function updateTabButtons() {
+      [0, 1, 2].forEach(i => {
+        document.getElementById(`tab-btn-${i}`).classList.toggle('active', i === state.tabIndex);
+      });
+    }
+
+    function selectStat(statId) {
+      state.selectedStatId = statId;
+      renderTabContent();
+    }
+
+    function answerQuiz(letter) {
+      state.quizAnswered = letter;
+      const opt = ASSETS.GOOGL.earnings.quiz.options.find(o => o.letter === letter);
+      renderTabContent();
+      if (opt && opt.isCorrect) {
+        renderPip('happy', 'Exactement ! Tu viens de comprendre l’une des règles les plus contre-intuitives de la bourse.');
+      } else {
+        renderPip('alert', 'Piège classique ! Lis l’explication en bas : la bourse regarde toujours vers le trimestre suivant.');
+      }
+    }
+
+    function resetQuiz() {
+      state.quizAnswered = null;
+      renderTabContent();
+    }
+
+    /* ==========================================================================
+       INITIALISATION AU CHARGEMENT
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      setupChartEvents();
+      renderChart();
+      renderTabContent();
+      renderPip('happy', ASSETS.GOOGL.introPip);
+    });
+  </script>
+</body>
+</html>

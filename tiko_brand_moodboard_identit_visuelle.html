@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiko — Brand Moodboard & Identité Visuelle v1.0</title>
+
+  <!-- Google Fonts : Fredoka (Display), Nunito (UI), JetBrains Mono (Tickers & Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuration Tailwind personnalisée pour les design tokens de Tiko -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            'tiko-sky': '#1CB0F6',
+            'tiko-sky-dark': '#1899D6',
+            'pip-gold': '#FFC800',
+            'pip-gold-dark': '#E5A400',
+            'bull-mint': '#58CC02',
+            'bull-mint-dark': '#46A302',
+            'bear-coral': '#FF4B4B',
+            'bear-coral-dark': '#D93636',
+            'ink-slate': '#1E293B',
+            'ink-slate-dark': '#0F172A',
+            'warm-canvas': '#F7F7F5',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Fond Warm Canvas avec grille de points subtile */
+    body {
+      background-color: #F7F7F5;
+      background-image: radial-gradient(#CBD5E1 1.35px, transparent 1.35px);
+      background-size: 22px 22px;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Motifs réutilisables pour la section Textures */
+    .pattern-dot-grid {
+      background-color: #F7F7F5;
+      background-image: radial-gradient(#94A3B8 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+
+    .pattern-iceberg-stripes {
+      background-color: #E0F5FF;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(28, 176, 246, 0.22),
+        rgba(28, 176, 246, 0.22) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+    }
+
+    /* Animation continue pour le ruban Ticker Tape */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 18s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Micro-animation flottante douce pour Pip */
+    @keyframes pipBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .pip-float {
+      animation: pipBob 3.4s ease-in-out infinite;
+    }
+
+    /* Pop-in lors du changement d'humeur ou d'onglet */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen selection:bg-pip-gold selection:text-ink-slate pb-16">
+
+  <!-- Toast flottant pour confirmation de copie HEX -->
+  <div id="copy-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-200">
+    <div class="bg-ink-slate text-white font-bold text-sm px-5 py-3 rounded-2xl border-2 border-ink-slate shadow-[0_4px_0_#0F172A] flex items-center gap-2.5">
+      <span class="w-3 h-3 rounded-full bg-bull-mint inline-block"></span>
+      <span id="copy-toast-text">Code copié !</span>
+    </div>
+  </div>
+
+  <!-- Conteneur principal centré -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+
+    <!-- ======================================================================
+         HEADER BAR : WORDMARK, VERSION & TAGLINE
+         ====================================================================== -->
+    <header class="bg-white rounded-3xl border-2 border-ink-slate shadow-[0_5px_0_#1E293B] px-5 sm:px-8 py-4 sm:py-5 mb-7 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center flex-wrap gap-3 sm:gap-4">
+        <!-- Mini Wordmark Header -->
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-xl bg-tiko-sky border-2 border-ink-slate shadow-[0_3px_0_#1E293B] flex items-center justify-center">
+            <span class="font-display font-bold text-white text-xl leading-none">$</span>
+          </div>
+          <span class="font-display font-bold text-3xl tracking-tight text-ink-slate leading-none">
+            tiko<span class="text-pip-gold">.</span>
+          </span>
+        </div>
+        <span class="font-mono font-bold text-xs uppercase tracking-wider bg-pip-gold text-ink-slate px-3 py-1.5 rounded-xl border-2 border-ink-slate shadow-[0_2px_0_#1E293B]">
+          BRAND MOODBOARD v1.0
+        </span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+        <p class="font-bold text-slate-600 text-sm sm:text-base italic">
+          « La bourse décodée, sans le costume-cravate. »
+        </p>
+        <div class="inline-flex items-center gap-2 self-start sm:self-auto bg-warm-canvas border-2 border-slate-300 text-slate-600 text-xs font-extrabold px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-tiko-sky animate-pulse"></span>
+          Clique sur une couleur pour copier le HEX
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         BENTO GRID PRINCIPAL (7 MODULES ÉQUILIBRÉS)
+         ====================================================================== -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- ====================================================================
+           MODULE 1 : LOGO & IDENTITÉ DE MARQUE (lg:col-span-7)
+           ==================================================================== -->
+      <section class="lg:col-span-7 bg-white rounded-3xl border-2 border-ink-slate shadow-[0_5px_0_#1E293B] p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-tiko-sky">01 / Identité</span>
+            <h2 class="font-display text-2xl font-bold text-ink-slate">Logo & Territoire de Marque</h2>
+          </div>
+          <span class="font-mono text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-lg border border-slate-300">
+            Wordmark + Emblème
+          </span>
+        </div>
+
+        <!-- Deux panneaux côte à côte : Version Claire & Version Sombre -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Version Claire -->
+          <div class="bg-warm-canvas rounded-2xl border-2 border-ink-slate p-6 flex flex-col items-center justify-center min-h-[175px] relative overflow-hidden">
+            <span class="absolute top-3 left-3 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">Version Claire</span>
+            <div class="flex items-center gap-3.5 mt-2">
+              <!-- Mini Emblème Pip -->
+              <div class="w-14 h-14 rounded-2xl bg-tiko-sky border-2 border-ink-slate shadow-[0_4px_0_#1E293B] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 100 100" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="54" r="36" fill="#2B3A4A" stroke="#1E293B" stroke-width="5"/>
+                  <ellipse cx="50" cy="60" rx="24" ry="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                  <circle cx="39" cy="48" r="5.5" fill="#1E293B"/>
+                  <circle cx="37.5" cy="46.2" r="2" fill="#FFFFFF"/>
+                  <circle cx="61" cy="48" r="5.5" fill="#1E293B"/>
+                  <circle cx="59.5" cy="46.2" r="2" fill="#FFFFFF"/>
+                  <ellipse cx="32" cy="56" rx="4.5" ry="2.8" fill="#FF85A1" fill-opacity="0.8"/>
+                  <ellipse cx="68" cy="56" rx="4.5" ry="2.8" fill="#FF85A1" fill-opacity="0.8"/>
+                  <path d="M43 56 C43 52 57 52 57 56 C57 62 53 66 50 66 C47 66 43 62 43 56 Z" fill="#FFB703" stroke="#1E293B" stroke-width="4"/>
+                  <polygon points="47,71 53,71 55,84 50,88 45,84" fill="#FFC800" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <!-- Wordmark tiko -->
+              <div class="flex items-baseline">
+                <span class="font-display font-bold text-5xl tracking-tight text-ink-slate leading-none">tiko</span>
+                <span class="inline-flex items-center justify-center ml-1 -translate-y-4 w-6 h-6 rounded-full bg-pip-gold border-2 border-ink-slate font-mono font-bold text-xs text-ink-slate shadow-[0_2px_0_#1E293B]">$</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Version Sombre -->
+          <div class="bg-ink-slate rounded-2xl border-2 border-ink-slate p-6 flex flex-col items-center justify-center min-h-[175px] relative overflow-hidden">
+            <span class="absolute top-3 left-3 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">Version Sombre</span>
+            <div class="flex flex-col items-center gap-3 mt-2">
+              <div class="flex items-baseline">
+                <span class="font-display font-bold text-5xl tracking-tight text-white leading-none">tiko</span>
+                <span class="w-3.5 h-3.5 rounded-full bg-tiko-sky border-2 border-white ml-1.5 inline-block"></span>
+              </div>
+              <span class="font-mono font-bold text-xs tracking-wider bg-tiko-sky/20 text-tiko-sky border-2 border-tiko-sky px-3 py-1 rounded-full">
+                $TIKO • EDUCATION
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Pilules tactiles de personnalité de marque -->
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Personnalité & Ton de Voix</p>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-4 py-2 rounded-xl bg-tiko-sky/15 text-ink-slate font-extrabold text-sm border-2 border-ink-slate shadow-[0_3px_0_#1E293B]">👆 Tactile</span>
+            <span class="px-4 py-2 rounded-xl bg-pip-gold/30 text-ink-slate font-extrabold text-sm border-2 border-ink-slate shadow-[0_3px_0_#1E293B]">🐧 Ludique</span>
+            <span class="px-4 py-2 rounded-xl bg-bull-mint/20 text-ink-slate font-extrabold text-sm border-2 border-ink-slate shadow-[0_3px_0_#1E293B]">📐 Rigoureux</span>
+            <span class="px-4 py-2 rounded-xl bg-purple-100 text-ink-slate font-extrabold text-sm border-2 border-ink-slate shadow-[0_3px_0_#1E293B]">💬 Zéro Jargon</span>
+            <span class="px-4 py-2 rounded-xl bg-white text-ink-slate font-extrabold text-sm border-2 border-ink-slate shadow-[0_3px_0_#1E293B]">🌱 Long Terme</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 2 : ICÔNE SMARTPHONE & APERÇU iOS (lg:col-span-5)
+           ==================================================================== -->
+      <section class="lg:col-span-5 bg-white rounded-3xl border-2 border-ink-slate shadow-[0_5px_0_#1E293B] p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tiko-sky">02 / App Icon</span>
+          <h2 class="font-display text-2xl font-bold text-ink-slate">Icône Smartphone & iOS</h2>
+        </div>
+
+        <!-- Icône Principale + 2 Concepts Alternatifs -->
+        <div class="flex items-center justify-around sm:justify-between gap-4 flex-wrap">
+          <!-- Icône Principale 112x112 -->
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-[112px] h-[112px] rounded-[28px] bg-gradient-to-b from-[#33BEFF] to-[#1CB0F6] border-[3px] border-ink-slate shadow-[0_6px_0_#1899D6,0_12px_20px_rgba(28,176,246,0.28)] relative overflow-hidden flex items-end justify-center">
+              <!-- Reflet glossy en haut -->
+              <div class="absolute top-1.5 left-3 right-3 h-5 bg-white/30 rounded-full blur-[1px]"></div>
+              <!-- Pip centré -->
+              <svg viewBox="0 0 240 240" class="w-24 h-24 translate-y-1.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M52 115 C24 128 18 158 34 168 C46 175 62 156 64 138" fill="#2B3A4A" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+                <path d="M188 115 C216 128 222 158 206 168 C194 175 178 156 176 138" fill="#2B3A4A" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+                <path d="M120 34 C72 34 48 76 48 134 C48 182 76 206 120 206 C164 206 192 182 192 134 C192 76 168 34 120 34 Z" fill="#2B3A4A" stroke="#1E293B" stroke-width="8"/>
+                <path d="M120 62 C92 62 82 82 88 100 C74 114 68 138 72 162 C76 186 96 196 120 196 C144 196 164 186 168 162 C172 138 166 114 152 100 C158 82 148 62 120 62 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="7"/>
+                <polygon points="113,124 127,124 124,134 116,134" fill="#FFC800" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+                <polygon points="116,134 124,134 129,162 120,170 111,162" fill="#FFC800" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+                <ellipse cx="82" cy="102" rx="10" ry="6" fill="#FF85A1" fill-opacity="0.8"/>
+                <ellipse cx="158" cy="102" rx="10" ry="6" fill="#FF85A1" fill-opacity="0.8"/>
+                <circle cx="95" cy="86" r="12" fill="#1E293B"/>
+                <circle cx="91" cy="82" r="4.5" fill="#FFFFFF"/>
+                <circle cx="145" cy="86" r="12" fill="#1E293B"/>
+                <circle cx="141" cy="82" r="4.5" fill="#FFFFFF"/>
+                <path d="M105 98 C105 92 135 92 135 98 C135 108 126 116 120 116 C114 116 105 108 105 98 Z" fill="#FFB703" stroke="#1E293B" stroke-width="6"/>
+                <path d="M116 34 C112 20 124 14 128 24 C132 16 142 22 134 35" fill="#2B3A4A" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="font-display font-bold text-sm text-ink-slate">Tiko <span class="text-xs font-sans text-slate-400 font-bold">(Principale)</span></span>
+          </div>
+
+          <!-- 2 Concepts Alternatifs -->
+          <div class="flex gap-4 items-center">
+            <!-- Alt 1 : Pip Gold $T -->
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-[68px] h-[68px] rounded-[18px] bg-pip-gold border-2 border-ink-slate shadow-[0_4px_0_#E5A400] flex items-center justify-center relative overflow-hidden">
+                <div class="absolute top-1 left-2 right-2 h-2.5 bg-white/35 rounded-full"></div>
+                <span class="font-display font-bold text-ink-slate text-3xl tracking-tight leading-none">$T</span>
+              </div>
+              <span class="text-[11px] font-extrabold text-slate-500">Alt. Monogram</span>
+            </div>
+
+            <!-- Alt 2 : Ink Slate Pip Face -->
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-[68px] h-[68px] rounded-[18px] bg-ink-slate border-2 border-ink-slate shadow-[0_4px_0_#0F172A] flex items-center justify-center relative overflow-hidden">
+                <svg viewBox="0 0 100 100" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="50" cy="54" rx="32" ry="28" fill="#FFFFFF"/>
+                  <circle cx="37" cy="48" r="6.5" fill="#1E293B"/>
+                  <circle cx="35" cy="45.8" r="2.4" fill="#FFFFFF"/>
+                  <circle cx="63" cy="48" r="6.5" fill="#1E293B"/>
+                  <circle cx="61" cy="45.8" r="2.4" fill="#FFFFFF"/>
+                  <ellipse cx="29" cy="58" rx="5" ry="3" fill="#FF85A1" fill-opacity="0.85"/>
+                  <ellipse cx="71" cy="58" rx="5" ry="3" fill="#FF85A1" fill-opacity="0.85"/>
+                  <path d="M41 58 C41 53 59 53 59 58 C59 66 54 71 50 71 C46 71 41 66 41 58 Z" fill="#FFC800" stroke="#1E293B" stroke-width="4"/>
+                </svg>
+              </div>
+              <span class="text-[11px] font-extrabold text-slate-500">Alt. Dark</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Mockup Écran d'Accueil iOS / Dock -->
+        <div class="bg-slate-100 rounded-2xl border-2 border-slate-300 p-4">
+          <div class="flex items-center justify-between text-[10px] font-mono font-bold text-slate-400 mb-3 px-1">
+            <span>09:41</span>
+            <span>APERÇU DOCK iOS</span>
+            <span>5G 100%</span>
+          </div>
+          <div class="bg-white/85 backdrop-blur rounded-2xl border border-slate-200 p-3 flex items-center justify-around gap-2 shadow-inner">
+            <!-- Generic Mail -->
+            <div class="flex flex-col items-center gap-1 opacity-55">
+              <div class="w-11 h-11 rounded-[12px] bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-500 text-lg">✉️</div>
+              <span class="text-[10px] font-bold text-slate-500">Mail</span>
+            </div>
+            <!-- Generic Notes -->
+            <div class="flex flex-col items-center gap-1 opacity-55">
+              <div class="w-11 h-11 rounded-[12px] bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-500 text-lg">📝</div>
+              <span class="text-[10px] font-bold text-slate-500">Notes</span>
+            </div>
+            <!-- TIKO POPPING OUT -->
+            <div class="flex flex-col items-center gap-1 scale-105">
+              <div class="w-12 h-12 rounded-[13px] bg-gradient-to-b from-[#33BEFF] to-[#1CB0F6] border-2 border-ink-slate shadow-[0_3px_0_#1899D6] flex items-end justify-center overflow-hidden relative">
+                <div class="absolute top-0.5 left-1.5 right-1.5 h-2 bg-white/30 rounded-full"></div>
+                <svg viewBox="0 0 100 100" class="w-10 h-10 translate-y-1" fill="none">
+                  <circle cx="50" cy="54" r="36" fill="#2B3A4A" stroke="#1E293B" stroke-width="6"/>
+                  <ellipse cx="50" cy="60" rx="24" ry="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="5"/>
+                  <circle cx="39" cy="48" r="5.5" fill="#1E293B"/>
+                  <circle cx="61" cy="48" r="5.5" fill="#1E293B"/>
+                  <path d="M43 56 C43 52 57 52 57 56 C57 62 53 66 50 66 C47 66 43 62 43 56 Z" fill="#FFB703" stroke="#1E293B" stroke-width="4"/>
+                  <polygon points="47,71 53,71 55,84 50,88 45,84" fill="#FFC800" stroke="#1E293B" stroke-width="3.5"/>
+                </svg>
+              </div>
+              <span class="text-[10px] font-black text-ink-slate">Tiko</span>
+            </div>
+            <!-- Generic Safari -->
+            <div class="flex flex-col items-center gap-1 opacity-55">
+              <div class="w-11 h-11 rounded-[12px] bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-500 text-lg">🧭</div>
+              <span class="text-[10px] font-bold text-slate-500">Safari</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 4 : PALETTE DE COULEURS INTERACTIVE (lg:col-span-12)
+           ==================================================================== -->
+      <section class="lg:col-span-12 bg-white rounded-3xl border-2 border-ink-slate shadow-[0_5px_0_#1E293B] p-6 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-tiko-sky">03 / Couleurs</span>
+            <h2 class="font-display text-2xl font-bold text-ink-slate">Palette Sémantique & Tactile</h2>
+          </div>
+          <span class="text-xs font-extrabold text-slate-500 bg-warm-canvas px-3 py-1.5 rounded-xl border border-slate-200">
+            👆 Clique sur n'importe quelle carte pour copier le code HEX
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="palette-grid">
+          <!-- Tiko Sky -->
+          <button type="button" onclick="copyHex('#1CB0F6', this)" class="color-card group text-left rounded-2xl border-2 border-ink-slate shadow-[0_4px_0_#1E293B] active:translate-y-[3px] active:shadow-[0_1px_0_#1E293B] transition-all overflow-hidden bg-white focus:outline-none">
+            <div class="h-24 bg-[#1CB0F6] border-b-4 border-[#1899D6] p-3 flex items-start justify-between relative">
+              <span class="font-mono text-[11px] font-bold bg-black/20 text-white px-2 py-0.5 rounded-md">#1CB0F6</span>
+              <span class="copied-badge hidden font-mono text-[10px] font-bold bg-ink-slate text-white px-2 py-0.5 rounded-md">Copié !</span>
+            </div>
+            <div class="p-3">
+              <div class="font-display font-bold text-base text-ink-slate leading-tight">Tiko Sky</div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 mt-0.5">Ombre #1899D6</div>
+              <p class="text-[11px] font-bold text-slate-500 mt-1.5 leading-snug">Actions primaires, ETFs, exploration</p>
+            </div>
+          </button>
+
+          <!-- Pip Gold -->
+          <button type="button" onclick="copyHex('#FFC800', this)" class="color-card group text-left rounded-2xl border-2 border-ink-slate shadow-[0_4px_0_#1E293B] active:translate-y-[3px] active:shadow-[0_1px_0_#1E293B] transition-all overflow-hidden bg-white focus:outline-none">
+            <div class="h-24 bg-[#FFC800] border-b-4 border-[#E5A400] p-3 flex items-start justify-between relative">
+              <span class="font-mono text-[11px] font-bold bg-ink-slate/15 text-ink-slate px-2 py-0.5 rounded-md">#FFC800</span>
+              <span class="copied-badge hidden font-mono text-[10px] font-bold bg-ink-slate text-white px-2 py-0.5 rounded-md">Copié !</span>
+            </div>
+            <div class="p-3">
+              <div class="font-display font-bold text-base text-ink-slate leading-tight">Pip Gold</div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 mt-0.5">Ombre #E5A400</div>
+              <p class="text-[11px] font-bold text-slate-500 mt-1.5 leading-snug">Cravate de Pip, badge $TIKO, points clés</p>
+            </div>
+          </button>
+
+          <!-- Bull Mint -->
+          <button type="button" onclick="copyHex('#58CC02', this)" class="color-card group text-left rounded-2xl border-2 border-ink-slate shadow-[0_4px_0_#1E293B] active:translate-y-[3px] active:shadow-[0_1px_0_#1E293B] transition-all overflow-hidden bg-white focus:outline-none">
+            <div class="h-24 bg-[#58CC02] border-b-4 border-[#46A302] p-3 flex items-start justify-between relative">
+              <span class="font-mono text-[11px] font-bold bg-black/20 text-white px-2 py-0.5 rounded-md">#58CC02</span>
+              <span class="copied-badge hidden font-mono text-[10px] font-bold bg-ink-slate text-white px-2 py-0.5 rounded-md">Copié !</span>
+            </div>
+            <div class="p-3">
+              <div class="font-display font-bold text-base text-ink-slate leading-tight">Bull Mint</div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 mt-0.5">Ombre #46A302</div>
+              <p class="text-[11px] font-bold text-slate-500 mt-1.5 leading-snug">Hausses, validations, progrès</p>
+            </div>
+          </button>
+
+          <!-- Bear Coral -->
+          <button type="button" onclick="copyHex('#FF4B4B', this)" class="color-card group text-left rounded-2xl border-2 border-ink-slate shadow-[0_4px_0_#1E293B] active:translate-y-[3px] active:shadow-[0_1px_0_#1E293B] transition-all overflow-hidden bg-white focus:outline-none">
+            <div class="h-24 bg-[#FF4B4B] border-b-4 border-[#D93636] p-3 flex items-start justify-between relative">
+              <span class="font-mono text-[11px] font-bold bg-black/20 text-white px-2 py-0.5 rounded-md">#FF4B4B</span>
+              <span class="copied-badge hidden font-mono text-[10px] font-bold bg-ink-slate text-white px-2 py-0.5 rounded-md">Copié !</span>
+            </div>
+            <div class="p-3">
+              <div class="font-display font-bold text-base text-ink-slate leading-tight">Bear Coral</div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 mt-0.5">Ombre #D93636</div>
+              <p class="text-[11px] font-bold text-slate-500 mt-1.5 leading-snug">Baisses, alertes, nuances critiques</p>
+            </div>
+          </button>
+
+          <!-- Ink Slate -->
+          <button type="button" onclick="copyHex('#1E293B', this)" class="color-card group text-left rounded-2xl border-2 border-ink-slate shadow-[0_4px_0_#1E293B] active:translate-y-[3px] active:shadow-[0_1px_0_#1E293B] transition-all overflow-hidden bg-white focus:outline-none">
+            <div class="h-24 bg-[#1E293B] border-b-4 border-[#0F172A] p-3 flex items-start justify-between relative">
+              <span class="font-mono text-[11px] font-bold bg-white/15 text-white px-2 py-0.5 rounded-md">#1E293B</span>
+              <span class="copied-badge hidden font-mono text-[10px] font-bold bg-bull-mint text-ink-slate px-2 py-0.5 rounded-md">Copié !</span>
+            </div>
+            <div class="p-3">
+              <div class="font-display font-bold text-base text-ink-slate leading-tight">Ink Slate</div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 mt-0.5">Ombre #0F172A</div>
+              <p class="text-[11px] font-bold text-slate-500 mt-1.5 leading-snug">Contours épais, textes, pelage de Pip</p>
+            </div>
+          </button>
+
+          <!-- Warm Canvas -->
+          <button type="button" onclick="copyHex('#F7F7F5', this)" class="color-card group text-left rounded-2xl border-2 border-ink-slate shadow-[0_4px_0_#1E293B] active:translate-y-[3px] active:shadow-[0_1px_0_#1E293B] transition-all overflow-hidden bg-white focus:outline-none">
+            <div class="h-24 bg-[#F7F7F5] border-b-4 border-[#E2E8F0] p-3 flex items-start justify-between relative">
+              <span class="font-mono text-[11px] font-bold bg-slate-200 text-ink-slate px-2 py-0.5 rounded-md">#F7F7F5</span>
+              <span class="copied-badge hidden font-mono text-[10px] font-bold bg-ink-slate text-white px-2 py-0.5 rounded-md">Copié !</span>
+            </div>
+            <div class="p-3">
+              <div class="font-display font-bold text-base text-ink-slate leading-tight">Warm Canvas</div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 mt-0.5">Bordure #E2E8F0</div>
+              <p class="text-[11px] font-bold text-slate-500 mt-1.5 leading-snug">Fond doux, reposant, anti-stress</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 3 : LA MASCOTTE — PIP LE PINGOUIN (lg:col-span-6)
+           ==================================================================== -->
+      <section class="lg:col-span-6 bg-white rounded-3xl border-2 border-ink-slate shadow-[0_5px_0_#1E293B] p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-tiko-sky">04 / Mascotte</span>
+            <h2 class="font-display text-2xl font-bold text-ink-slate">Pip le Pingouin</h2>
+          </div>
+
+          <!-- 3 Boutons d'humeur interactifs -->
+          <div class="flex gap-2" role="tablist" aria-label="Humeurs de Pip">
+            <button type="button" id="mood-btn-neutral" onclick="setPipMood('neutral')" class="mood-btn px-3.5 py-1.5 rounded-xl font-extrabold text-xs border-2 border-ink-slate bg-tiko-sky text-white shadow-[0_3px_0_#1899D6] active:translate-y-[2px] transition-all">
+              Neutre
+            </button>
+            <button type="button" id="mood-btn-curious" onclick="setPipMood('curious')" class="mood-btn px-3.5 py-1.5 rounded-xl font-extrabold text-xs border-2 border-ink-slate bg-white text-ink-slate shadow-[0_3px_0_#1E293B] active:translate-y-[2px] transition-all">
+              Curieux
+            </button>
+            <button type="button" id="mood-btn-bullish" onclick="setPipMood('bullish')" class="mood-btn px-3.5 py-1.5 rounded-xl font-extrabold text-xs border-2 border-ink-slate bg-white text-ink-slate shadow-[0_3px_0_#1E293B] active:translate-y-[2px] transition-all">
+              Bullish
+            </button>
+          </div>
+        </div>
+
+        <!-- Scène de Pip + Bulle de dialogue BD -->
+        <div class="bg-warm-canvas rounded-2xl border-2 border-ink-slate p-5 flex flex-col sm:flex-row items-center gap-5">
+          <!-- Conteneur SVG Pip -->
+          <div class="w-44 h-44 shrink-0 flex items-center justify-center relative">
+            <svg id="pip-mascot-svg" viewBox="0 0 240 240" class="w-44 h-44 pip-float" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ombre portée au sol -->
+              <ellipse cx="120" cy="218" rx="68" ry="11" fill="#1E293B" fill-opacity="0.14"/>
+
+              <!-- Pattes -->
+              <path d="M72 198 C62 198 54 206 58 214 C62 220 96 220 100 212 C103 205 92 198 72 198 Z" fill="#FF9600" stroke="#1E293B" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M168 198 C178 198 186 206 182 214 C178 220 144 220 140 212 C137 205 148 198 168 198 Z" fill="#FF9600" stroke="#1E293B" stroke-width="6" stroke-linejoin="round"/>
+
+              <!-- Ailes (Nageoires) -->
+              <path d="M52 115 C24 128 18 158 34 168 C46 175 62 156 64 138" fill="#2B3A4A" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M188 115 C216 128 222 158 206 168 C194 175 178 156 176 138" fill="#2B3A4A" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Corps principal -->
+              <path d="M120 34 C72 34 48 76 48 134 C48 182 76 206 120 206 C164 206 192 182 192 134 C192 76 168 34 120 34 Z" fill="#2B3A4A" stroke="#1E293B" stroke-width="6"/>
+
+              <!-- Reflet sur la tête -->
+              <path d="M88 48 C102 42 126 42 142 48" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- Ventre & Visage blanc -->
+              <path d="M120 62 C92 62 82 82 88 100 C74 114 68 138 72 162 C76 186 96 196 120 196 C144 196 164 186 168 162 C172 138 166 114 152 100 C158 82 148 62 120 62 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+
+              <!-- Petite cravate finance (Jaune Pip Gold) -->
+              <polygon points="113,124 127,124 124,133 116,133" fill="#FFC800" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="116,133 124,133 128,158 120,166 112,158" fill="#FFC800" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+
+              <!-- Joues roses -->
+              <ellipse cx="82" cy="102" rx="9" ry="5.5" fill="#FF85A1" fill-opacity="0.78"/>
+              <ellipse cx="158" cy="102" rx="9" ry="5.5" fill="#FF85A1" fill-opacity="0.78"/>
+
+              <!-- Groupe dynamique des yeux & accessoires selon l'humeur -->
+              <g id="pip-expression-layer">
+                <!-- Neutre par défaut -->
+                <circle cx="95" cy="86" r="11.5" fill="#1E293B"/>
+                <circle cx="91.5" cy="82.5" r="4" fill="#FFFFFF"/>
+                <circle cx="98.5" cy="89.5" r="1.8" fill="#FFFFFF"/>
+
+                <circle cx="145" cy="86" r="11.5" fill="#1E293B"/>
+                <circle cx="141.5" cy="82.5" r="4" fill="#FFFFFF"/>
+                <circle cx="148.5" cy="89.5" r="1.8" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Bec tactile -->
+              <path d="M105 98 C105 92 135 92 135 98 C135 108 126 116 120 116 C114 116 105 108 105 98 Z" fill="#FFB703" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M108 101 Q120 106 132 101" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- Mèche / Plume sur la tête -->
+              <path d="M116 34 C112 20 124 14 128 24 C132 16 142 22 134 35" fill="#2B3A4A" stroke="#1E293B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Bulle BD pédagogique de Pip -->
+          <div class="flex-1 bg-white rounded-2xl border-2 border-ink-slate shadow-[0_4px_0_#1E293B] p-4 relative">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="pip-mood-tag" class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-tiko-sky/15 text-tiko-sky-dark border border-tiko-sky">
+                Mode : Neutre
+              </span>
+              <span class="font-mono text-[10px] font-bold text-slate-400">PIP v1</span>
+            </div>
+            <p id="pip-speech-text" class="text-sm sm:text-[15px] font-bold text-ink-slate leading-relaxed">
+              « Pas besoin de costume 3 pièces pour comprendre un bilan ! Je suis là pour traduire chaque ratio en français simple, avec zéro pression. »
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 pt-1">
+          <span>Contours : <code class="font-mono text-ink-slate">stroke-width: 6px</code> (#1E293B)</span>
+          <span>Signe distinctif : Cravate <span class="text-pip-gold-dark font-extrabold">Pip Gold</span></span>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 5 : SYSTÈME TYPOGRAPHIQUE (lg:col-span-6)
+           ==================================================================== -->
+      <section class="lg:col-span-6 bg-white rounded-3xl border-2 border-ink-slate shadow-[0_5px_0_#1E293B] p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tiko-sky">05 / Typographie</span>
+          <h2 class="font-display text-2xl font-bold text-ink-slate">Système Typographique</h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 1. Fredoka -->
+          <div class="bg-warm-canvas rounded-2xl border-2 border-slate-200 p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-xs font-bold text-tiko-sky-dark uppercase">Fredoka • 600 / 700 (Display & Prix)</span>
+              <span class="text-[11px] font-bold text-slate-400">Titres & Chiffres</span>
+            </div>
+            <div class="flex items-baseline justify-between flex-wrap gap-2">
+              <span class="font-display font-bold text-3xl sm:text-4xl text-ink-slate tracking-tight">Aa Bb 123</span>
+              <span class="font-display font-bold text-3xl sm:text-4xl text-bull-mint tracking-tight">$182.45</span>
+            </div>
+            <p class="text-xs font-bold text-slate-500 mt-1.5">« Titres ronds, chaleureux et rassurants. »</p>
+          </div>
+
+          <!-- 2. Nunito -->
+          <div class="bg-warm-canvas rounded-2xl border-2 border-slate-200 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-ink-slate uppercase">Nunito • 500 / 700 / 800 (UI & Pédagogie)</span>
+            </div>
+            <div class="space-y-1.5 text-xs sm:text-[13px] leading-snug">
+              <p><span class="font-black text-tiko-sky-dark">💡 En clair :</span> <span class="font-bold text-slate-700">À 24x les profits, il faudrait 24 ans de bénéfices actuels pour rembourser le prix.</span></p>
+              <p><span class="font-black text-bull-mint-dark">📊 Contexte :</span> <span class="font-bold text-slate-600">Moins cher que la moyenne Tech (29x), au-dessus du S&amp;P 500 (21x).</span></p>
+              <p><span class="font-black text-pip-gold-dark">⚠️ Nuance :</span> <span class="font-bold text-slate-600">Un P/E bas n'est pas toujours un rabais si la croissance ralentit.</span></p>
+            </div>
+          </div>
+
+          <!-- 3. JetBrains Mono -->
+          <div class="bg-warm-canvas rounded-2xl border-2 border-slate-200 p-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-mono text-xs font-bold text-purple-600 uppercase">JetBrains Mono • 600 / 700 (Tickers & Ratios)</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-pip-gold text-ink-slate border-2 border-ink-slate">$TIKO</span>
+              <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-white text-ink-slate border-2 border-ink-slate">GOOGL</span>
+              <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-tiko-sky/15 text-tiko-sky-dark border-2 border-tiko-sky">XEQT</span>
+              <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-ink-slate border-2 border-slate-300">P/E 24.3x</span>
+              <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-bull-mint/20 text-bull-mint-dark border-2 border-bull-mint">+12.4%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 6 : MOTIFS, TEXTURES & PHYSIQUE TACTILE (lg:col-span-5)
+           ==================================================================== -->
+      <section class="lg:col-span-5 bg-white rounded-3xl border-2 border-ink-slate shadow-[0_5px_0_#1E293B] p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tiko-sky">06 / Textures & Physique</span>
+          <h2 class="font-display text-2xl font-bold text-ink-slate">Motifs & Boutons 3D</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Swatch 1 : Dot Grid -->
+          <div class="rounded-2xl border-2 border-ink-slate overflow-hidden">
+            <div class="h-16 pattern-dot-grid border-b-2 border-ink-slate flex items-end p-2">
+              <span class="font-mono text-[10px] font-bold bg-white/90 px-2 py-0.5 rounded border border-slate-300 text-ink-slate">22px grid</span>
+            </div>
+            <div class="px-3 py-2 bg-white text-xs font-extrabold text-ink-slate">Dot Grid (Carnet)</div>
+          </div>
+
+          <!-- Swatch 2 : Iceberg Stripes -->
+          <div class="rounded-2xl border-2 border-ink-slate overflow-hidden">
+            <div class="h-16 pattern-iceberg-stripes border-b-2 border-ink-slate flex items-end p-2">
+              <span class="font-mono text-[10px] font-bold bg-white/90 px-2 py-0.5 rounded border border-tiko-sky text-tiko-sky-dark">-45° Sky</span>
+            </div>
+            <div class="px-3 py-2 bg-white text-xs font-extrabold text-ink-slate">Iceberg Stripes (Bannières)</div>
+          </div>
+        </div>
+
+        <!-- Swatch 3 : Live Ticker Tape Marquee -->
+        <div class="rounded-2xl border-2 border-ink-slate overflow-hidden bg-ink-slate">
+          <div class="px-3 py-1.5 border-b border-slate-700 flex items-center justify-between">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">Live Ticker Tape</span>
+            <span class="w-2 h-2 rounded-full bg-bull-mint"></span>
+          </div>
+          <div class="overflow-hidden py-2.5 select-none">
+            <div class="ticker-track font-mono text-xs font-bold text-white gap-6 pr-6">
+              <!-- Séquence 1 -->
+              <span class="flex items-center gap-1.5"><span class="text-pip-gold">$TIKO</span> <span class="text-bull-mint">+4.2%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span>GOOGL</span> <span class="text-bull-mint">+1.8%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span class="text-tiko-sky">XEQT</span> <span class="text-bull-mint">+0.6%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span class="text-tiko-sky">VOO</span> <span class="text-bull-mint">+0.9%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span>AAPL</span> <span class="text-bear-coral">-0.4%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span>NVDA</span> <span class="text-bull-mint">+3.1%</span></span>
+              <span class="text-slate-600">•</span>
+              <!-- Séquence 2 (dupliquée pour boucle fluide) -->
+              <span class="flex items-center gap-1.5"><span class="text-pip-gold">$TIKO</span> <span class="text-bull-mint">+4.2%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span>GOOGL</span> <span class="text-bull-mint">+1.8%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span class="text-tiko-sky">XEQT</span> <span class="text-bull-mint">+0.6%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span class="text-tiko-sky">VOO</span> <span class="text-bull-mint">+0.9%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span>AAPL</span> <span class="text-bear-coral">-0.4%</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="flex items-center gap-1.5"><span>NVDA</span> <span class="text-bull-mint">+3.1%</span></span>
+              <span class="text-slate-600">•</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swatch 4 : Tactile 3D Buttons (réellement cliquables) -->
+        <div class="bg-warm-canvas rounded-2xl border-2 border-slate-200 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-ink-slate">Physique des Boutons 3D</span>
+            <span id="btn-tap-feedback" class="font-mono text-[10px] font-bold text-slate-400">Clique pour tester !</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="triggerBtnFeel('Action Principale')" class="px-4 py-2.5 rounded-xl font-extrabold text-xs text-white bg-tiko-sky border-2 border-ink-slate shadow-[0_4px_0_#1899D6] active:translate-y-[3px] active:shadow-[0_1px_0_#1899D6] transition-all">
+              Explorer
+            </button>
+            <button type="button" onclick="triggerBtnFeel('Mode Tutoriel $TIKO')" class="px-4 py-2.5 rounded-xl font-extrabold text-xs text-ink-slate bg-pip-gold border-2 border-ink-slate shadow-[0_4px_0_#E5A400] active:translate-y-[3px] active:shadow-[0_1px_0_#E5A400] transition-all">
+              Tester $TIKO
+            </button>
+            <button type="button" onclick="triggerBtnFeel('Bouton Secondaire')" class="px-4 py-2.5 rounded-xl font-extrabold text-xs text-ink-slate bg-white border-2 border-ink-slate shadow-[0_4px_0_#1E293B] active:translate-y-[3px] active:shadow-[0_1px_0_#1E293B] transition-all">
+              Glossaire
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 7 : LE TICKER SIGNATURE $TIKO (lg:col-span-7)
+           ==================================================================== -->
+      <section class="lg:col-span-7 bg-white rounded-3xl border-2 border-ink-slate shadow-[0_5px_0_#1E293B] p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-tiko-sky">07 / Ticker Signature</span>
+            <h2 class="font-display text-2xl font-bold text-ink-slate">La Carte Tutoriel <span class="text-pip-gold-dark">$TIKO</span></h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 self-start sm:self-auto font-mono text-xs font-bold bg-pip-gold text-ink-slate px-3 py-1 rounded-xl border-2 border-ink-slate shadow-[0_2px_0_#1E293B]">
+            ★ DÉMO / TUTORIEL
+          </span>
+        </div>
+
+        <!-- Carte Actif $TIKO complète -->
+        <div class="bg-warm-canvas rounded-2xl border-2 border-ink-slate p-5 flex flex-col gap-5">
+          <!-- Haut : Identité + Prix + Sparkline -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-6">
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-12 h-12 rounded-2xl bg-pip-gold border-2 border-ink-slate shadow-[0_3px_0_#1E293B] flex items-center justify-center font-display font-bold text-2xl text-ink-slate">
+                  🐟
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-bold text-base text-ink-slate">$TIKO</span>
+                    <span class="text-[10px] font-mono font-bold uppercase bg-white border border-slate-300 text-slate-500 px-2 py-0.5 rounded-md">Action Fictive</span>
+                  </div>
+                  <p class="font-extrabold text-sm text-slate-600 leading-tight">Tiko Fish &amp; Co.</p>
+                </div>
+              </div>
+
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-display font-bold text-4xl text-ink-slate tracking-tight">$42.80</span>
+                <span class="font-mono font-bold text-xs bg-bull-mint/20 text-bull-mint-dark border-2 border-bull-mint px-2.5 py-1 rounded-full">
+                  ▲ +14.6%
+                </span>
+              </div>
+              <p class="text-xs font-bold text-slate-500 mt-1.5">
+                L'entreprise de livraison de sardines de Pip pour apprendre sans risque.
+              </p>
+            </div>
+
+            <!-- Sparkline SVG Chunky -->
+            <div class="sm:col-span-6 bg-white rounded-2xl border-2 border-ink-slate p-3.5 shadow-[0_3px_0_#1E293B]">
+              <div class="flex items-center justify-between text-[10px] font-mono font-bold text-slate-400 mb-1">
+                <span>COURBE 1 AN</span>
+                <span class="text-bull-mint-dark">TENDANCE HAUSSIÈRE</span>
+              </div>
+              <svg viewBox="0 0 260 95" class="w-full h-24 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="tikoSparkGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#58CC02" stop-opacity="0.30"/>
+                    <stop offset="100%" stop-color="#58CC02" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <!-- Aire douce -->
+                <path d="M10 74 C40 70, 52 54, 78 58 C104 62, 122 36, 150 40 C178 44, 196 18, 245 14 L245 90 L10 90 Z" fill="url(#tikoSparkGrad)"/>
+                <!-- Ligne guide pointillée -->
+                <line x1="245" y1="14" x2="245" y2="90" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4"/>
+                <!-- Courbe épaisse -->
+                <path d="M10 74 C40 70, 52 54, 78 58 C104 62, 122 36, 150 40 C178 44, 196 18, 245 14" stroke="#58CC02" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Halo et point mis en avant -->
+                <circle cx="245" cy="14" r="11" fill="#58CC02" fill-opacity="0.22"/>
+                <circle cx="245" cy="14" r="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bas : 2 Tuiles de stats interactives + Explication inline de Pip -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-xs font-extrabold text-slate-500">Clique sur une stat :</span>
+              <button type="button" id="stat-pill-pe" onclick="selectTikoStat('pe')" class="px-4 py-2 rounded-xl font-mono font-bold text-xs border-2 border-ink-slate bg-tiko-sky text-white shadow-[0_3px_0_#1899D6] active:translate-y-[2px] transition-all">
+                P/E 18.4x
+              </button>
+              <button type="button" id="stat-pill-margin" onclick="selectTikoStat('margin')" class="px-4 py-2 rounded-xl font-mono font-bold text-xs border-2 border-ink-slate bg-white text-ink-slate shadow-[0_3px_0_#1E293B] active:translate-y-[2px] transition-all">
+                MARGE 22%
+              </button>
+            </div>
+
+            <!-- Panneau explicatif inline En clair / Nuance -->
+            <div id="tiko-stat-box" class="bg-white rounded-2xl border-2 border-ink-slate p-4 shadow-[0_3px_0_#1E293B] animate-pop">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-[13px]">
+                <div class="bg-tiko-sky/10 rounded-xl p-3 border border-tiko-sky/40">
+                  <div class="font-mono text-[10px] font-bold uppercase text-tiko-sky-dark mb-1">💡 En clair (Pip)</div>
+                  <p id="tiko-stat-plain" class="font-bold text-ink-slate leading-snug">
+                    À 18,4x, tu paies 18,40 $ pour chaque 1 $ de profit annuel que l'entreprise de sardines de Pip génère aujourd'hui.
+                  </p>
+                </div>
+                <div class="bg-pip-gold/20 rounded-xl p-3 border border-pip-gold">
+                  <div class="font-mono text-[10px] font-bold uppercase text-pip-gold-dark mb-1">⚠️ La nuance</div>
+                  <p id="tiko-stat-nuance" class="font-bold text-ink-slate leading-snug">
+                    Raisonnable ! Mais si les océans se vident l'an prochain, ce prix « pas cher » peut vite devenir trop élevé.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pied de page discret -->
+    <footer class="mt-8 text-center text-xs font-bold text-slate-400">
+      Tiko Brand Moodboard v1.0 • Soft Neo-Brutalism Design System • Conçu pour développeurs & créateurs
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       LOGIQUE INTERACTIVE (COPIE HEX, HUMEURS DE PIP, STATS $TIKO, BOUTONS)
+       ======================================================================== -->
+  <script>
+    /**
+     * Copie un code HEX dans le presse-papiers de manière fiable (compatible iFrame)
+     * et affiche un badge temporaire + toast de confirmation.
+     */
+    let toastTimer = null;
+    function copyHex(hex, cardEl) {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = hex;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      } catch (err) {
+        // Fallback silencieux si bloqué
+      }
+
+      // Badge temporaire directement sur la carte cliquée
+      const badge = cardEl.querySelector('.copied-badge');
+      if (badge) {
+        badge.classList.remove('hidden');
+        setTimeout(() => badge.classList.add('hidden'), 1300);
+      }
+
+      // Toast flottant global
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('copy-toast-text');
+      toastText.textContent = `Couleur ${hex} copiée !`;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1800);
+    }
+
+    /**
+     * Données des 3 humeurs de Pip le Pingouin (expression SVG + texte + style badge)
+     */
+    const PIP_MOODS = {
+      neutral: {
+        tag: 'Mode : Neutre',
+        tagClass: 'bg-tiko-sky/15 text-tiko-sky-dark border-tiko-sky',
+        text: '« Pas besoin de costume 3 pièces pour comprendre un bilan ! Je suis là pour traduire chaque ratio en français simple, avec zéro pression. »',
+        svg: `
+          <circle cx="95" cy="86" r="11.5" fill="#1E293B"/>
+          <circle cx="91.5" cy="82.5" r="4" fill="#FFFFFF"/>
+          <circle cx="98.5" cy="89.5" r="1.8" fill="#FFFFFF"/>
+          <circle cx="145" cy="86" r="11.5" fill="#1E293B"/>
+          <circle cx="141.5" cy="82.5" r="4" fill="#FFFFFF"/>
+          <circle cx="148.5" cy="89.5" r="1.8" fill="#FFFFFF"/>
+        `
+      },
+      curious: {
+        tag: 'Mode : Curieux',
+        tagClass: 'bg-pip-gold/25 text-pip-gold-dark border-pip-gold',
+        text: '« Tiens, ce P/E est super bas... Mais attends ! Est-ce un vrai rabais, ou est-ce que le marché anticipe une baisse des ventes ? Creusons ensemble. »',
+        svg: `
+          <!-- Yeux qui regardent vers le côté + sourcil levé -->
+          <circle cx="95" cy="86" r="11.5" fill="#1E293B"/>
+          <circle cx="98" cy="83" r="4" fill="#FFFFFF"/>
+          <circle cx="145" cy="86" r="11.5" fill="#1E293B"/>
+          <circle cx="148" cy="83" r="4" fill="#FFFFFF"/>
+          <path d="M133 67 Q146 60 158 68" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Point d'interrogation jaune flottant -->
+          <circle cx="204" cy="54" r="18" fill="#FFC800" stroke="#1E293B" stroke-width="4.5"/>
+          <text x="204" y="61" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#1E293B">?</text>
+        `
+      },
+      bullish: {
+        tag: 'Mode : Bullish',
+        tagClass: 'bg-bull-mint/20 text-bull-mint-dark border-bull-mint',
+        text: '« Résultats solides, zéro dette et marges en hausse ! Garde la tête froide quand même : en bourse, c’est la patience sur 10 ans qui gagne. »',
+        svg: `
+          <!-- Yeux souriants en arc -->
+          <path d="M83 88 Q95 74 107 88" stroke="#1E293B" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M133 88 Q145 74 157 88" stroke="#1E293B" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- Badge flèche verte haussière -->
+          <rect x="184" y="34" width="38" height="38" rx="12" fill="#58CC02" stroke="#1E293B" stroke-width="4.5"/>
+          <path d="M194 59 L201 51 L206 55 L213 44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M207 44 L213 44 L213 50" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        `
+      }
+    };
+
+    function setPipMood(mood) {
+      const data = PIP_MOODS[mood];
+      if (!data) return;
+
+      // Mise à jour SVG
+      document.getElementById('pip-expression-layer').innerHTML = data.svg;
+
+      // Mise à jour texte & badge
+      const tagEl = document.getElementById('pip-mood-tag');
+      tagEl.textContent = data.tag;
+      tagEl.className = `font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${data.tagClass}`;
+
+      const speechEl = document.getElementById('pip-speech-text');
+      speechEl.textContent = data.text;
+      speechEl.classList.remove('animate-pop');
+      void speechEl.offsetWidth; // Force reflow pour rejouer l'animation
+      speechEl.classList.add('animate-pop');
+
+      // Mise à jour style actif des 3 boutons
+      ['neutral', 'curious', 'bullish'].forEach(key => {
+        const btn = document.getElementById(`mood-btn-${key}`);
+        if (key === mood) {
+          btn.className = 'mood-btn px-3.5 py-1.5 rounded-xl font-extrabold text-xs border-2 border-ink-slate bg-tiko-sky text-white shadow-[0_3px_0_#1899D6] active:translate-y-[2px] transition-all';
+        } else {
+          btn.className = 'mood-btn px-3.5 py-1.5 rounded-xl font-extrabold text-xs border-2 border-ink-slate bg-white text-ink-slate shadow-[0_3px_0_#1E293B] active:translate-y-[2px] transition-all';
+        }
+      });
+    }
+
+    /**
+     * Interaction des 2 pilules de statistiques de la carte $TIKO
+     */
+    const TIKO_STATS = {
+      pe: {
+        plain: "À 18,4x, tu paies 18,40 $ pour chaque 1 $ de profit annuel que l'entreprise de sardines de Pip génère aujourd'hui.",
+        nuance: "Raisonnable ! Mais si les océans se vident l'an prochain, ce prix « pas cher » peut vite devenir trop élevé."
+      },
+      margin: {
+        plain: "Sur 100 $ de sardines livrées, Tiko Fish & Co. garde 22 $ de bénéfice net une fois tous les bateaux et salaires payés.",
+        nuance: "Une marge élevée attire toujours des concurrents : surveille si Pip arrive à garder cet avantage sur plusieurs trimestres."
+      }
+    };
+
+    function selectTikoStat(statKey) {
+      const info = TIKO_STATS[statKey];
+      if (!info) return;
+
+      document.getElementById('tiko-stat-plain').textContent = info.plain;
+      document.getElementById('tiko-stat-nuance').textContent = info.nuance;
+
+      const box = document.getElementById('tiko-stat-box');
+      box.classList.remove('animate-pop');
+      void box.offsetWidth;
+      box.classList.add('animate-pop');
+
+      ['pe', 'margin'].forEach(key => {
+        const btn = document.getElementById(`stat-pill-${key}`);
+        if (key === statKey) {
+          btn.className = 'px-4 py-2 rounded-xl font-mono font-bold text-xs border-2 border-ink-slate bg-tiko-sky text-white shadow-[0_3px_0_#1899D6] active:translate-y-[2px] transition-all';
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl font-mono font-bold text-xs border-2 border-ink-slate bg-white text-ink-slate shadow-[0_3px_0_#1E293B] active:translate-y-[2px] transition-all';
+        }
+      });
+    }
+
+    /**
+     * Feedback léger lors du clic sur les boutons 3D de démonstration
+     */
+    function triggerBtnFeel(label) {
+      const el = document.getElementById('btn-tap-feedback');
+      el.textContent = `✓ Clic : ${label}`;
+      el.classList.remove('text-slate-400');
+      el.classList.add('text-bull-mint-dark');
+    }
+  </script>
+</body>
+</html>
